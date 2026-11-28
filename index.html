@@ -1,26 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PAVŌ · 3D &amp; Creative Décor</title>
-<meta name="description" content="PAVŌ art collection: ÉQUUS, The Elevated Horse, and Étoile, The Dancing Star. 3D-printed décor, made to order in Egypt.">
+<title>PAVŌ | Art Collection</title>
+<meta name="description" content="PAVŌ: 3D-printed sculpture and décor, made to order in Egypt. ÉQUUS, The Elevated Horse. Étoile, The Dancing Star.">
 <link rel="stylesheet" href="style.css"></head>
-<body><main>
-<header class="top"><p class="brand">PAVŌ · 3D &amp; CREATIVE DÉCOR</p><h1 class="site">PAVŌ <span>Art lives here</span></h1><p class="intro">The PAVŌ art collection: ÉQUUS and Étoile. 3D-printed décor pieces, made to order in Egypt.</p></header>
-<section class="grid"><figure><img data-b="horse.txt" alt="Black horse sculpture on a tall metal stand and round base"></figure>
-<div class="info"><h2 class="name">ÉQUUS<span>The Elevated Horse</span></h2>
-<p class="desc">Inspired by the beauty and strength of the horse. A 3D-printed resin sculpture with a black finish, mounted on a tall metal stand. A simple, flowing form for homes, offices and entryways.</p>
-<div class="price"><span>PRICE IN EGYPTIAN POUNDS</span><strong>EGP 6,000</strong><span>Shipping cost is not yet confirmed.</span></div>
-<p class="made">Made to order</p>
-<dl><div><dt>Sculpture material</dt><dd>3D-printed resin</dd></div><div><dt>Stand</dt><dd>Metal · 110 cm high</dd></div><div><dt>Overall height</dt><dd>135 cm</dd></div><div><dt>Color</dt><dd>Black</dd></div></dl>
-<div class="disabled">Online ordering is not open yet</div>
-<p class="note">Production time, shipping and payment details are still being confirmed.</p></div></section>
-<section class="story"><h2>Equine lines.<br>A contemporary presence.</h2><p>A decorative sculpture with clean lines and a form inspired by the movement of the horse. Made to order in 3D-printed resin, with a black finish and a metal stand.</p></section>
-<section class="etoile"><h2>Étoile · The Dancing Star</h2><p class="lead">An elegant expression of grace, movement, and timeless beauty.</p>
-<img class="hero" data-b="etoile-1.txt" alt="Blue dancer sculpture with extended arms and a flowing skirt">
-<p>Inspired by the enchanting art of ballet, Étoile captures the elegance of a dancer in motion through a sculptural silhouette and flowing form. Its graceful posture and artistic design bring a touch of sophistication and poetic charm to any interior.</p>
-<p>More than a decorative piece, Étoile is a celebration of movement, femininity, and the beauty of artistic expression, designed to become a distinctive statement within your space.</p>
-<h3>EGP 2,000</h3><p class="made">Made to Order | Crafted Especially for You</p>
-<p>Each piece is made to order, bringing your chosen artistic expression to life.</p>
-<p class="note">Production time, shipping and payment details are still being confirmed. Online ordering is not open yet.</p>
-<div class="gallery"><img data-b="etoile-2.txt" alt="Étoile dancer sculpture, view 2"><img data-b="etoile-3.txt" alt="Étoile dancer sculpture, view 3"><img data-b="etoile-4.txt" alt="Étoile dancer sculpture, view 4"><img data-b="etoile-5.txt" alt="Étoile dancer sculpture, view 5"></div>
-<p class="sig">PAVŌ | ART COLLECTION<br>Art That Makes a Space Feel Special.</p></section>
-<footer>© PAVŌ. Made to order in Egypt.</footer></main><script>document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})})</script></body></html>
+<body>
+<nav class="nav"><a class="mark" href="#top">pavō<small>ART COLLECTION</small></a><ul><li><a href="#collection">Collection</a></li><li><a href="#craft">Craft</a></li><li><a href="#enquire">Enquire</a></li></ul></nav>
+<header class="hero" id="top">
+<div><p class="eyebrow">Sculpture &amp; Décor</p><h1>Art<br>lives <em>here.</em></h1><p class="lead">3D-printed sculpture for spaces that deserve a statement. Designed and made to order in Egypt.</p><a class="btn" href="#collection">View the collection</a></div>
+<div class="frame"><img data-b="horse.txt" alt="ÉQUUS, a black resin horse sculpture on a tall stand, in a marble and brass interior"></div>
+</header>
+<div class="strip"><span>Made to order</span><span>3D-printed resin</span><span>Made in Egypt</span></div>
+<section class="sec" id="collection">
+<div class="head rv"><p class="eyebrow">The Collection</p><h2>Two pieces. One language.</h2><p>Clean lines, deep colour and the quiet confidence of sculpture.</p></div>
+<article class="piece rv"><div class="pic"><img data-b="horse.txt" alt="ÉQUUS horse sculpture"></div>
+<div><p class="num">01</p><h3>ÉQUUS</h3><p class="sub">The Elevated Horse</p>
+<p>Inspired by the beauty and strength of the horse. A black resin sculpture raised on a tall metal stand. A simple, flowing form for homes, offices and entryways.</p>
+<dl class="spec"><div><dt>Material</dt><dd>3D-printed resin</dd></div><div><dt>Finish</dt><dd>Black</dd></div><div><dt>Stand</dt><dd>Metal</dd></div><div><dt>Overall height</dt><dd>135 cm</dd></div></dl>
+<div class="price"><strong>EGP 6,000</strong><span>Made to order</span></div></div></article>
+<article class="piece flip rv"><div class="pic"><img data-b="etoile-1.txt" alt="Étoile, a blue dancer sculpture with extended arms and a flowing skirt"></div>
+<div><p class="num">02</p><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p>
+<p>Inspired by the art of ballet, Étoile captures a dancer in motion through a sculptural silhouette and flowing form. Its graceful posture brings sophistication and poetic charm to any interior.</p>
+<dl class="spec"><div><dt>Material</dt><dd>3D-printed resin</dd></div><div><dt>Finish</dt><dd>Deep blue, glossy</dd></div></dl>
+<div class="price"><strong>EGP 2,000</strong><span>Made to order</span></div></div></article>
+<div class="gal rv"><img data-b="etoile-4.txt" alt="Étoile on a marble surface"><img data-b="etoile-5.txt" alt="Étoile in a luxury interior"></div>
+</section>
+<section class="sec craft" id="craft"><div class="head rv"><p class="eyebrow">The Craft</p><h2>Made for you, one at a time.</h2></div>
+<div class="pill rv"><div><h4>Made to order</h4><p>Every piece is produced when you choose it, never pulled from a shelf.</p></div><div><h4>3D-printed resin</h4><p>Modern fabrication gives each form its precise, fluid lines.</p></div><div><h4>Made in Egypt</h4><p>Designed and produced in Egypt, available to customers in Egypt.</p></div></div></section>
+<section class="quote" id="enquire"><p class="eyebrow">Enquire</p><h2>Art lives <span>here.</span></h2><p>Online ordering is opening soon. Delivery and production details will be shared here once confirmed.</p></section>
+<footer><span>PAVŌ · Art Collection</span><span>© PAVŌ. Made to order in Egypt.</span></footer>
+<script>document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});</script>
+</body></html>
