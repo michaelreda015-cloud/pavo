@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="style.css"></head>
 <body><main>
 <header class="top"><p class="brand">PAVŌ · 3D &amp; CREATIVE DÉCOR</p><h1 class="site">PAVŌ <span>Art lives here</span></h1><p class="intro">The PAVŌ art collection: ÉQUUS and Étoile. 3D-printed décor pieces, made to order in Egypt.</p></header>
-<section class="grid"><figure><img src="horse.jpg" alt="Black horse sculpture on a tall metal stand and round base"></figure>
+<section class="grid"><figure><img data-b="horse.txt" alt="Black horse sculpture on a tall metal stand and round base"></figure>
 <div class="info"><h2 class="name">ÉQUUS<span>The Elevated Horse</span></h2>
 <p class="desc">Inspired by the beauty and strength of the horse. A 3D-printed resin sculpture with a black finish, mounted on a tall metal stand. A simple, flowing form for homes, offices and entryways.</p>
 <div class="price"><span>PRICE IN EGYPTIAN POUNDS</span><strong>EGP 6,000</strong><span>Shipping cost is not yet confirmed.</span></div>
@@ -15,12 +15,12 @@
 <p class="note">Production time, shipping and payment details are still being confirmed.</p></div></section>
 <section class="story"><h2>Equine lines.<br>A contemporary presence.</h2><p>A decorative sculpture with clean lines and a form inspired by the movement of the horse. Made to order in 3D-printed resin, with a black finish and a metal stand.</p></section>
 <section class="etoile"><h2>Étoile · The Dancing Star</h2><p class="lead">An elegant expression of grace, movement, and timeless beauty.</p>
-<img class="hero" src="etoile-1.jpg" alt="Blue dancer sculpture with extended arms and a flowing skirt">
+<img class="hero" data-b="etoile-1.txt" alt="Blue dancer sculpture with extended arms and a flowing skirt">
 <p>Inspired by the enchanting art of ballet, Étoile captures the elegance of a dancer in motion through a sculptural silhouette and flowing form. Its graceful posture and artistic design bring a touch of sophistication and poetic charm to any interior.</p>
 <p>More than a decorative piece, Étoile is a celebration of movement, femininity, and the beauty of artistic expression, designed to become a distinctive statement within your space.</p>
 <h3>EGP 2,000</h3><p class="made">Made to Order | Crafted Especially for You</p>
 <p>Each piece is made to order, bringing your chosen artistic expression to life.</p>
 <p class="note">Production time, shipping and payment details are still being confirmed. Online ordering is not open yet.</p>
-<div class="gallery"><img src="etoile-2.jpg" alt="Étoile dancer sculpture, view 2"><img src="etoile-3.jpg" alt="Étoile dancer sculpture, view 3"><img src="etoile-4.jpg" alt="Étoile dancer sculpture, view 4"><img src="etoile-5.jpg" alt="Étoile dancer sculpture, view 5"></div>
+<div class="gallery"><img data-b="etoile-2.txt" alt="Étoile dancer sculpture, view 2"><img data-b="etoile-3.txt" alt="Étoile dancer sculpture, view 3"><img data-b="etoile-4.txt" alt="Étoile dancer sculpture, view 4"><img data-b="etoile-5.txt" alt="Étoile dancer sculpture, view 5"></div>
 <p class="sig">PAVŌ | ART COLLECTION<br>Art That Makes a Space Feel Special.</p></section>
-<footer>© PAVŌ. Made to order in Egypt.</footer></main></body></html>
+<footer>© PAVŌ. Made to order in Egypt.</footer></main><script>document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})})</script></body></html>
