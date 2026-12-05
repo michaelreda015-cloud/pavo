@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>PAVŌ | Art Collection (preview)</title>
 <style>
@@ -112,9 +112,15 @@ body{background:transparent}html{background:#050506}
 .steps li:before{content:counter(st);font:600 15px/1.5 var(--serif);color:var(--gold);width:22px}
 .mbox .btn{width:100%;text-align:center}.mbox .btn[disabled]{opacity:.55;cursor:default;transform:none}
 .mnote{font-size:12px;letter-spacing:.06em;color:var(--mu);text-align:center;margin:16px 0 0}
+
+#lg{background:transparent;border:1px solid var(--ln);color:var(--gold2);font:500 13px/1 "Cairo",var(--sans);padding:9px 16px;border-radius:99px;cursor:pointer;transition:.3s}#lg:hover{background:rgba(217,184,120,.14);border-color:var(--gold)}
+html[lang=ar]{--serif:"Amiri","Noto Naskh Arabic","Cairo",serif;--sans:"Cairo","Noto Sans Arabic",system-ui,sans-serif}
+html[lang=ar] *{letter-spacing:0!important;text-transform:none!important}html[lang=ar] em{font-style:normal}
+html[lang=ar] body{line-height:2}html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.3}
+html[lang=ar] .feat dl div{text-align:right}html[lang=ar] .mbox .x{left:18px;right:auto}
 </style></head>
 <body><div class="beam"></div><canvas id="bg3d"></canvas><canvas id="dust" style="display:none"></canvas><div id="glow"></div>
-<nav class="nav"><a class="mark" href="#top">pavō<small>ART COLLECTION</small></a><ul><li><a href="#collection">Collection</a></li><li><a href="#viewer">3D</a></li><li><a href="#craft">Craft</a></li><li><a href="#enquire">Enquire</a></li></ul></nav>
+<nav class="nav"><a class="mark" href="#top">pavō<small>ART COLLECTION</small></a><ul><li><a href="#collection">Collection</a></li><li><a href="#viewer">3D</a></li><li><a href="#craft">Craft</a></li><li><a href="#enquire">Enquire</a></li></ul><button id="lg" type="button" aria-label="Language">عربي</button></nav>
 <header class="hero" id="top">
 <div><p class="eyebrow">Sculpture &amp; Décor</p><h1><span>Art</span><br><span>lives</span> <em>here.</em></h1><p class="lead">3D-printed sculpture for spaces that deserve a statement. Designed and made to order in Egypt.</p><a class="btn" href="#collection">View the collection</a></div>
 <div class="tilt"><div class="card"><div class="ph r34"><img data-b="../horse.txt" alt="ÉQUUS, a black resin horse sculpture on a tall stand"></div><div class="shine"></div></div></div>
@@ -162,8 +168,40 @@ body{background:transparent}html{background:#050506}
 <a class="btn" id="mw" href="https://wa.me/201015818129" target="_blank" rel="noopener">Order on WhatsApp</a><p class="mnote">You will be taken to WhatsApp with your order message ready.</p></div></div>
 <script>
 var PR={equus:["ÉQUUS","The Elevated Horse","EGP 6,000"],etoile:["ÉTOILE","The Dancing Star","EGP 2,000"]};
-document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){var p=PR[b.dataset.p];document.getElementById("mt").textContent=p[0];document.getElementById("ms").textContent=p[1];document.getElementById("mp").textContent=p[2];document.getElementById("mw").href="https://wa.me/201015818129?text="+encodeURIComponent("Hello PAVŌ, I would like to order "+p[0]+" ("+p[2]+").");document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
+document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){fillModal(b.dataset.p);document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
 addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
+
+var AR={"Collection":"المجموعة","3D":"ثلاثي الأبعاد","Craft":"الصنعة","Enquire":"تواصل","ART COLLECTION":"مجموعة فنية",
+"Sculpture & Décor":"منحوتات وديكور","3D-printed sculpture for spaces that deserve a statement. Designed and made to order in Egypt.":"منحوتات مطبوعة بالأبعاد الثلاثية للأماكن اللي تستاهل لمسة مميزة. تصميم وتصنيع حسب الطلب في مصر.",
+"View the collection":"تصفّح المجموعة","Made to order":"حسب الطلب","3D-printed resin":"ريزن مطبوع 3D","Made in Egypt":"صُنع في مصر","Sculpture":"منحوتات",
+"The Collection":"المجموعة","Every piece, one language.":"كل قطعة، بلغة واحدة.","Clean lines, deep colour and the quiet confidence of sculpture.":"خطوط نظيفة، ألوان عميقة، وهدوء واثق يميّز النحت.",
+"The Elevated Horse":"الحصان المرتفع","Inspired by the beauty and strength of the horse. A black resin sculpture raised on a tall metal stand. A simple, flowing form for homes, offices and entryways.":"مستوحاة من جمال الحصان وقوته. منحوتة ريزن سوداء مرفوعة على حامل معدني طويل. شكل بسيط وانسيابي يناسب البيوت والمكاتب والمداخل.",
+"Material":"الخامة","Finish":"التشطيب","Stand":"الحامل","Overall height":"الارتفاع الكلي","Black":"أسود","Metal":"معدن","135 cm":"١٣٥ سم",
+"Order this piece":"اطلب هذه القطعة","The Dancing Star":"النجمة الراقصة","Inspired by the art of ballet, Étoile captures a dancer in motion through a sculptural silhouette and flowing form. Its graceful posture brings sophistication and poetic charm to any interior.":"مستوحاة من فن الباليه، تجسّد إتوال راقصة في حركتها بهيكل نحتي وخطوط انسيابية. وقفتها الرشيقة تضيف رقيًا وسحرًا شاعريًا لأي مكان.",
+"Deep blue, glossy":"أزرق عميق لامع","Browse":"استعرض","The full range":"كل المجموعة","All":"الكل","Chess":"شطرنج","Wall art":"لوحات حائط","Order":"اطلب",
+"Gallery":"معرض","Étoile, in situ":"إتوال في مكانها","On a marble surface":"على سطح رخام","Coming soon":"قريبًا","Gothic Chess":"شطرنج قوطي","Gothic Chess Set":"طقم شطرنج قوطي","Any colour, any size":"أي لون، أي حجم","Paintings":"لوحات","Wall pieces":"قطع حائط","Painted panels":"ألواح مرسومة","Medallions":"ميداليات","Wearable art":"فن تلبسه",
+"3D Viewer":"العارض ثلاثي الأبعاد","Turn it in your hands.":"قلّبها بإيدك.","Drag to rotate, scroll or pinch to zoom. Every piece in the collection will get its own live 3D model.":"اسحب للتدوير، واستخدم العجلة أو اقرص للتقريب. كل قطعة في المجموعة هيبقى لها مجسم ثلاثي الأبعاد خاص بها.",
+"Gothic chess queen · live 3D model":"ملكة الشطرنج القوطي · مجسم 3D مباشر","Open 3D viewer":"افتح العارض ثلاثي الأبعاد","Gothic queen · live":"الملكة القوطية · متاحة","ÉQUUS · 3D soon":"ÉQUUS · 3D قريبًا","Étoile · 3D soon":"Étoile · 3D قريبًا",
+"The Craft":"الصنعة","Made for you, one at a time.":"مصنوعة لك، قطعة قطعة.","Every piece is produced when you choose it, never pulled from a shelf.":"كل قطعة بتتصنع بعد ما تختارها، مش بتتسحب من على رف.","Modern fabrication gives each form its precise, fluid lines.":"التصنيع الحديث بيدّي كل شكل خطوطه الدقيقة الانسيابية.","Designed and produced in Egypt, available to customers in Egypt.":"تصميم وإنتاج مصري، ومتاحة للعملاء داخل مصر.",
+"Every piece is made to order in Egypt. Press Order on any piece to begin.":"كل قطعة بتتصنع حسب الطلب في مصر. اضغط «اطلب» على أي قطعة عشان تبدأ.",
+"PAVŌ · Art Collection":"PAVŌ · مجموعة فنية","© PAVŌ. Made to order in Egypt.":"© PAVŌ. صُنع حسب الطلب في مصر.",
+"Choose your piece and confirm the price.":"اختار قطعتك وأكّد السعر.","Share your delivery details in Egypt.":"ابعت بيانات التوصيل داخل مصر.","We produce your piece to order.":"إحنا بنصنع قطعتك حسب الطلب.","It is delivered to your door.":"بتوصلك لحد باب البيت.","Order on WhatsApp":"اطلب عبر واتساب","You will be taken to WhatsApp with your order message ready.":"هتتحوّل لواتساب ورسالة الطلب جاهزة."};
+var ARH={"h1":'<span>الفن</span><br><span>بيعيش</span> <em>هنا.</em>',"#enquire h2":'الفن بيعيش <span>هنا.</span>'};
+var ARN={equus:["ÉQUUS","الحصان المرتفع","٦٬٠٠٠ جنيه"],etoile:["ÉTOILE","النجمة الراقصة","٢٬٠٠٠ جنيه"]};
+var lang=(function(){try{return localStorage.getItem("pavo-lang")||"en"}catch(e){return"en"}})(),cur=null;
+function leaves(){return document.querySelectorAll("body *:not(script):not(style):not(canvas):not(svg)")}
+function applyLang(l){lang=l;var ar=l==="ar";document.documentElement.lang=l;document.documentElement.dir=ar?"rtl":"ltr";
+document.querySelectorAll("body *").forEach(function(n){if(n.children.length||!n.textContent.trim()||n.closest("#lg"))return;if(n.dataset.en===undefined){var t=n.textContent.trim();if(!(t in AR))return;n.dataset.en=t}n.textContent=ar?AR[n.dataset.en]:n.dataset.en});
+Object.keys(ARH).forEach(function(k){var n=document.querySelector(k);if(!n)return;if(n.dataset.enh===undefined)n.dataset.enh=n.innerHTML;n.innerHTML=ar?ARH[k]:n.dataset.enh});
+document.getElementById("lg").textContent=ar?"English":"عربي";document.title=ar?"PAVŌ | مجموعة فنية (معاينة)":"PAVŌ | Art Collection (preview)";
+document.querySelector(".mark small").textContent=ar?"مجموعة فنية":"ART COLLECTION";
+var nl=document.querySelectorAll(".nav li a");["Collection","3D","Craft","Enquire"].forEach(function(k,i){nl[i].textContent=ar?AR[k]:k});
+document.querySelectorAll(".dd,dd,dt").forEach(function(){});
+if(document.getElementById("md").classList.contains("open")&&cur)fillModal(cur)}
+function fillModal(k){cur=k;var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("mt").textContent=p[0];document.getElementById("ms").textContent=ar?a[1]:p[1];document.getElementById("mp").textContent=ar?a[2]:p[2];
+var msg=ar?"أهلاً PAVŌ، عايز أطلب "+p[0]+" ("+a[2]+")."+"":"Hello PAV\u014c, I would like to order "+p[0]+" ("+p[2]+").";document.getElementById("mw").href="https://wa.me/201015818129?text="+encodeURIComponent(msg)}
+document.getElementById("lg").addEventListener("click",function(){var l=lang==="ar"?"en":"ar";try{localStorage.setItem("pavo-lang",l)}catch(e){}applyLang(l)});
+if(lang==="ar")applyLang("ar");
 document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})});
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
