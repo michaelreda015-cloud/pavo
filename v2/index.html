@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAVŌ | Art Collection</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+:root{--bg:#0a0907;--ink:#f4efe6;--gold:#d9b878;--gold2:#f0dca8;--mu:#8d8574;--line:rgba(217,184,120,.22);
+--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--arabic:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body[dir=rtl]{font-family:var(--arabic)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1440px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.rule{height:1px;background:var(--line);width:100%}
+/* top bar */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+/* header */
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 0 22px;gap:24px}
+.mark{font:400 30px/1 var(--serif);letter-spacing:.14em}
+.mark small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.34em;color:var(--mu);margin-top:8px}
+.nav{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav a{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.75}
+.nav a:hover{opacity:1;color:var(--gold2)}
+#lg{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:none;border:1px solid var(--line);
+color:var(--gold2);padding:10px 16px;border-radius:99px;cursor:pointer}
+/* hero */
+.hero{padding:56px 0 0;position:relative}
+.hero .kicker{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{margin:0;font-weight:700;font-size:clamp(46px,11.4vw,150px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase}
+h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}
+h1 .it{display:block;font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.03em;
+font-size:clamp(38px,9vw,118px);color:var(--gold2)}
+.heroimg{margin:34px 0 0;position:relative}
+.heroimg img{width:100%;height:clamp(320px,52vw,620px);object-fit:cover;filter:saturate(.95)}
+.heroimg .cap{position:absolute;left:0;bottom:-30px;background:var(--bg);padding-right:18px}
+.herofoot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:56px 0 70px;flex-wrap:wrap}
+.lede{max-width:46ch;font-size:15px;line-height:1.7;color:#cfc6b3;margin:0}
+.cta{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.cta b{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;font-weight:400}
+/* sections */
+section{padding:74px 0}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.sechead h2{font:500 clamp(26px,3.4vw,44px)/1.05 var(--serif);letter-spacing:-.02em;margin:0}
+.sechead h2 em{font-style:italic;color:var(--gold2)}
+.bignum{font-family:var(--mono);font-size:clamp(28px,4vw,54px);color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em}
+/* index grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:52px 40px}
+.item{cursor:pointer;position:relative}
+.item .ph{position:relative;overflow:hidden;background:#12100c;aspect-ratio:4/5}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .5s}
+.item:hover .ph img{transform:scale(1.04)}
+.item .num{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold2);z-index:2}
+.item .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:18px;border-top:1px solid var(--line);margin-top:18px}
+.item h3{font:500 24px/1.15 var(--serif);letter-spacing:-.01em;margin:0}
+.item .sub{font-size:12.5px;line-height:1.5;color:var(--mu);margin:6px 0 0;max-width:30ch}
+.pz{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold2);margin:10px 0 0;white-space:nowrap}
+.ord{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:none;border:1px solid var(--line);
+color:var(--ink);padding:11px 15px;cursor:pointer;transition:.3s}
+.ord:hover{border-color:var(--gold);color:var(--gold2)}
+/* statement */
+.statement .wrap{display:grid;grid-template-columns:1fr;gap:26px}
+.statement p{font:400 clamp(22px,3.2vw,40px)/1.24 var(--serif);letter-spacing:-.02em;max-width:22ch;margin:0}
+.statement p em{color:var(--gold2)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 60px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* product view */
+#pv{position:fixed;inset:0;z-index:100;display:none;background:rgba(6,5,4,.92);backdrop-filter:blur(14px)}
+#pv.open{display:block}
+#pvx{position:absolute;top:18px;right:18px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+background:#0d0b08;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.pvb{height:100%;overflow:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+.pvleft{padding:44px;display:flex;flex-direction:column;justify-content:center}
+#pvm img{width:100%;height:auto;max-height:74vh;object-fit:contain}
+#pvt{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+#pvt button{padding:0;border:1px solid var(--line);background:none;width:64px;height:64px;overflow:hidden;cursor:pointer;opacity:.65}
+#pvt button.act{border-color:var(--gold);opacity:1}
+#pvt img{width:100%;height:100%;object-fit:cover}
+.pvi2{padding:64px 56px 64px 0;display:flex;flex-direction:column;justify-content:center}
+.pvi2 .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--mu);margin:0 0 18px}
+#pvh{font:500 clamp(34px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.02em;margin:0}
+#pvs{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold2);margin:12px 0 0}
+#pvz{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--ink);margin:26px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+text-transform:uppercase;padding:17px 24px;border:1px solid var(--gold);background:var(--gold);color:#14110b;cursor:pointer}
+/* order form */
+#md{position:fixed;inset:0;z-index:120;display:none;background:rgba(6,5,4,.94);backdrop-filter:blur(10px);overflow:auto}
+#md.open{display:block}
+.mbox{width:min(620px,92vw);margin:6vh auto;background:var(--bg);border:1px solid var(--line);padding:44px 40px 40px;position:relative}
+.mbox .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--ink);font-size:24px;cursor:pointer}
+.mbox h3{font:500 34px/1.06 var(--serif);margin:8px 0 0;letter-spacing:-.02em}
+.mbox .sub{font-family:var(--serif);font-style:italic;color:var(--gold2);margin:8px 0 22px;font-size:18px}
+.mprice{display:flex;align-items:baseline;gap:16px;border-block:1px solid var(--line);padding:18px 0;margin-bottom:24px}
+.mprice strong{font-family:var(--mono);font-size:24px;letter-spacing:.04em;color:var(--gold2);font-weight:400}
+.mprice span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.steps li{counter-increment:s;font-size:13px;line-height:1.5;color:#cfc6b3;padding-left:34px;position:relative}
+.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.1em}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-bottom:20px}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld.wide{grid-column:1/-1}
+.fld span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.fld input,.fld textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ink);
+font:400 15px/1.45 var(--sans);padding:12px 14px;outline:none;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld.bad input,.fld.bad textarea{border-color:#b4553f}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+#of .btn{width:100%}
+.mnote{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mu);text-align:center;margin:16px 0 0;line-height:1.6}
+/* responsive */
+@media (max-width:900px){
+ .nav{display:none}
+ .pvb{grid-template-columns:1fr}
+ .pvleft{padding:56px 20px 0}
+ .pvi2{padding:26px 20px 60px}
+ .grid{grid-template-columns:1fr;gap:44px}
+ .herofoot{padding:40px 0 50px}
+}
+body[dir=rtl] .pvi2{padding:64px 0 64px 56px}
+body[dir=rtl] .item .num{left:auto;right:14px}
+</style>
+</head>
+<body id="top">
+<div class="topbar"><div class="wrap"><span class="mono">Cairo / Everywhere</span><span class="mono">© PAVŌ 2026</span></div></div>
+<header><div class="wrap">
+  <a class="mark" href="#top">pavō<small>ART COLLECTION</small></a>
+  <ul class="nav"><li><a href="#work">Collection</a></li><li><a href="#craft">3D</a></li><li><a href="#craft">Craft</a></li><li><a href="#enquire">Enquire</a></li></ul>
+  <button id="lg" type="button" aria-label="Language">عربي</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker"><i class="dot"></i><span class="mono">Sculpture &amp; Décor · Est. 2026</span></div>
+  <h1>Every piece<span class="out">is made</span><span class="it">for your space.</span></h1>
+  <div class="heroimg"><img data-b="../eq-hero.txt" alt="ÉQUUS"><span class="cap mono">01 — ÉQUUS, oil canvas &amp; horse sculpture</span></div>
+  <div class="herofoot">
+    <p class="lede">3D-printed sculpture and hand-finished pieces for spaces that deserve a statement. Designed and made to order in Egypt.</p>
+    <a class="cta" href="#work">View the collection <b>&#8599;</b></a>
+  </div>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <div class="sechead"><h2>The <em>collection</em></h2><span class="bignum">01</span></div>
+  <div class="grid">
+    <div class="item pvi" data-pv="equus"><div class="ph"><span class="num">01</span><img data-b="../eq-hero.txt" alt="ÉQUUS"></div><div class="meta"><div><h3>ÉQUUS</h3><p class="sub">Oil Canvas &amp; Horse Sculpture</p><p class="pz">EGP 6,000</p></div><button class="ord" data-p="equus">Order</button></div></div>
+    <div class="item pvi" data-pv="bd"><div class="ph"><span class="num">02</span><img data-b="../bd-1.txt" alt="Ballerina and hand-drawn art"></div><div class="meta"><div><h3>BALLERINA AND HAND-DRAWN ART</h3><p class="sub">Blue ballerina sculpture with a hand-drawn framed artwork</p><p class="pz">EGP 6,000</p></div><button class="ord" data-p="bd">Order</button></div></div>
+    <div class="item pvi" data-pv="fa"><div class="ph"><span class="num">03</span><img data-b="../fa-1.txt" alt="Framed hand-drawn artwork"></div><div class="meta"><div><h3>FRAMED HAND-DRAWN ARTWORK</h3><p class="sub">Ink drawing in a black frame</p><p class="pz">EGP 2,000</p></div><button class="ord" data-p="fa">Order</button></div></div>
+    <div class="item pvi" data-pv="etoile"><div class="ph"><span class="num">04</span><img data-b="../etoile-1.txt" alt="Étoile"></div><div class="meta"><div><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p><p class="pz">EGP 2,000</p></div><button class="ord" data-p="etoile">Order</button></div></div>
+    <div class="item pvi" data-pv="alien"><div class="ph"><span class="num">05</span><img data-b="../alien.txt" alt="Alien"></div><div class="meta"><div><h3>ALIEN</h3><p class="sub">Wall-mounted sculpture</p><p class="pz">Price on request</p></div><button class="ord" data-p="alien">Order</button></div></div>
+    <div class="item pvi" data-pv="chess"><div class="ph"><span class="num">06</span><img data-b="../gc-3.txt" alt="Gothic chess set"></div><div class="meta"><div><h3>GOTHIC CHESS SET</h3><p class="sub">The King, hand-finished 3D print</p><p class="pz">EGP 5,000</p></div><button class="ord" data-p="chess">Order</button></div></div>
+    <div class="item pvi" data-pv="mchess"><div class="ph"><span class="num">07</span><img data-b="../mc-1.txt" alt="Modern chess set"></div><div class="meta"><div><h3>MODERN CHESS SET</h3><p class="sub">Chess set with board, 3D printed</p><p class="pz">EGP 4,500</p></div><button class="ord" data-p="mchess">Order</button></div></div>
+    <div class="item pvi" data-pv="gz"><div class="ph"><span class="num">08</span><img data-b="../gz-1.txt" alt="Gazelle"></div><div class="meta"><div><h3>GAZELLE</h3><p class="sub">Two-tone sculpture, black and yellow</p><p class="pz">EGP 2,000</p></div><button class="ord" data-p="gz">Order</button></div></div>
+    <div class="item pvi" data-pv="wh"><div class="ph"><span class="num">09</span><img data-b="../wh-1.txt" alt="White horse"></div><div class="meta"><div><h3>WHITE HORSE</h3><p class="sub">19 cm, hand-finished sculpture</p><p class="pz">EGP 4,000</p></div><button class="ord" data-p="wh">Order</button></div></div>
+    <div class="item pvi" data-pv="gf"><div class="ph"><span class="num">10</span><img data-b="../gf-1.txt" alt="Giraffe"></div><div class="meta"><div><h3>GIRAFFE</h3><p class="sub">Hand-finished sculpture</p><p class="pz">EGP 3,000</p></div><button class="ord" data-p="gf">Order</button></div></div>
+  </div>
+</div></section>
+
+<section class="statement" id="craft"><div class="wrap">
+  <div class="sechead"><h2>The <em>craft</em></h2><span class="bignum">02</span></div>
+  <p>Made for you, <em>one at a time.</em> Every piece is produced when you choose it, never pulled from a shelf.</p>
+</div></section>
+
+<section id="enquire"><div class="wrap">
+  <div class="sechead"><h2>Enquire</h2><span class="bignum">03</span></div>
+  <p class="lede">Every piece is made to order in Egypt. Press Order on any piece to begin.</p>
+</div></section>
+
+<footer><div class="wrap"><span class="mono">PAVŌ · Art Collection</span><span class="mono">© PAVŌ. Made to order in Egypt.</span></div></footer>
+
+<div id="pv" role="dialog" aria-modal="true"><button id="pvx" aria-label="Close">&times;</button><div class="pvb">
+  <div class="pvleft"><div id="pvm"></div><div id="pvt"></div></div>
+  <div class="pvi2"><p class="eyebrow">Made to order</p><h3 id="pvh"></h3><p class="sub" id="pvs"></p><p id="pvz"></p><button class="btn ord" id="pvo" data-p="equus">Order this piece</button></div>
+</div></div>
+
+<div id="md" role="dialog" aria-modal="true"><div class="mbox"><button class="x" id="mx" aria-label="Close">&times;</button><p class="eyebrow">Order</p><h3 id="mt"></h3><p class="sub" id="ms"></p>
+<div class="mprice"><strong id="mp"></strong><span>Made to order</span></div>
+<ol class="steps"><li>Choose your piece and confirm the price.</li><li>Share your delivery details in Egypt.</li><li>We produce your piece to order.</li><li>It is delivered to your door.</li></ol>
+<form id="of" novalidate>
+<div class="fgrid">
+<label class="fld"><span>Your name</span><input name="name" required autocomplete="name" placeholder="Full name"></label>
+<label class="fld"><span>Phone / WhatsApp</span><input name="phone" required autocomplete="tel" inputmode="tel" placeholder="01x xxx xxxx"></label>
+<label class="fld"><span>Colour you want</span><input name="colour" placeholder="e.g. black and gold"></label>
+<label class="fld"><span>City</span><input name="city" required placeholder="Cairo"></label>
+<label class="fld wide"><span>Address</span><textarea name="address" rows="2" required placeholder="Street, building, floor, landmark"></textarea></label>
+<label class="fld wide"><span>Notes (optional)</span><textarea name="notes" rows="2" placeholder="Anything else"></textarea></label>
+</div>
+<input type="hidden" name="piece" id="ofp"><input type="hidden" name="price" id="ofz"><input type="hidden" name="lang" id="ofl">
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit" id="ofb">Send order</button>
+<p class="mnote" id="ofm">We receive your order and confirm the price and delivery with you directly.</p>
+</form>
+</div></div>
+<script>
+var G={equus:["eq-hero","eq-paint","eq-poster","eq-horse","eq-feat"],etoile:["etoile-1","etoile-4","etoile-2","etoile-3","etoile-5"],alien:["alien"],chess:["gc-3","gc-cover","gc-2"],mchess:["mc-1","mc-2","mc-3","mc-4","mc-5","mc-6","mc-7"],bd:["bd-1","bd-2","bd-3","bd-4","bd-5","bd-6"],gz:["gz-1","gz-2","gz-3"],wh:["wh-1","wh-2"],gf:["gf-1"],fa:["fa-1","fa-2","fa-3"]},IC={};
+function gimg(n,el){if(IC[n]){el.src=IC[n];return}fetch("../"+n+".txt").then(function(r){return r.text()}).then(function(t){IC[n]="data:image/jpeg;base64,"+t.trim();el.src=IC[n]})}
+function pvShow(k,i){var m=document.getElementById("pvm");m.innerHTML="";var im=document.createElement("img");im.alt=PR[k][0];m.appendChild(im);gimg(G[k][i],im);document.querySelectorAll("#pvt button").forEach(function(b,j){b.classList.toggle("act",j===i)})}
+function pvOpen(k){var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("pvh").textContent=ar?a[0]:p[0];document.getElementById("pvs").textContent=ar?a[1]:p[1];document.getElementById("pvz").textContent=ar?a[2]:p[2];var o=document.getElementById("pvo");o.dataset.p=k;o.textContent=ar?"اطلب هذه القطعة":"Order this piece";document.querySelector("#pv .eyebrow").textContent=ar?"حسب الطلب":"Made to order";
+var t=document.getElementById("pvt");t.innerHTML="";G[k].forEach(function(n,i){var b=document.createElement("button");b.setAttribute("aria-label","Photo "+(i+1));var im=document.createElement("img");im.alt="";gimg(n,im);b.appendChild(im);b.onclick=function(){pvShow(k,i)};t.appendChild(b)});
+pvShow(k,0);document.getElementById("pv").classList.add("open");document.body.style.overflow="hidden"}
+function pvClose(){document.getElementById("pv").classList.remove("open");document.getElementById("pvm").innerHTML="";document.body.style.overflow=""}
+document.addEventListener("click",function(e){var i=e.target.closest(".pvi");if(i&&!e.target.closest(".ord")){pvOpen(i.dataset.pv);return}if(e.target.id==="pvx")pvClose()});
+addEventListener("keydown",function(e){if(e.key==="Escape"&&!document.getElementById("md").classList.contains("open"))pvClose()});
+var PR={equus:["ÉQUUS","Oil Canvas & Horse Sculpture","EGP 6,000"],etoile:["ÉTOILE","The Dancing Star","EGP 2,000"],alien:["ALIEN","Wall-mounted sculpture","Price on request"],chess:["GOTHIC CHESS SET","The King, hand-finished 3D print","EGP 5,000"],mchess:["MODERN CHESS SET","Chess set with board, 3D printed","EGP 4,500"],bd:["BALLERINA AND HAND-DRAWN ART","Blue ballerina sculpture with a hand-drawn framed artwork","EGP 6,000"],gz:["GAZELLE","Two-tone sculpture, black and yellow","EGP 2,000"],wh:["WHITE HORSE","19 cm, hand-finished sculpture","EGP 4,000"],gf:["GIRAFFE","Hand-finished sculpture","EGP 3,000"],fa:["FRAMED HAND-DRAWN ARTWORK","Ink drawing in a black frame","EGP 2,000"]};
+function fillModal(k){cur=k;var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("mt").textContent=ar?a[0]:p[0];document.getElementById("ms").textContent=ar?a[1]:p[1];document.getElementById("mp").textContent=ar?a[2]:p[2];
+document.getElementById("ofp").value=p[0];document.getElementById("ofz").value=ar?a[2]:p[2];document.getElementById("ofl").value=lang;
+document.getElementById("ofb").disabled=false;document.getElementById("ofb").textContent=ar?"ابعت الطلب":"Send order";
+document.getElementById("ofm").textContent=ar?"بنستلم طلبك ونأكد السعر والتوصيل معاك على طول.":"We receive your order and confirm the price and delivery with you directly."}
+document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){fillModal(b.dataset.p);document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
+addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
+var OFENDPOINT="https://formsubmit.co/ajax/michaelreda015@gmail.com";
+document.getElementById("of").addEventListener("submit",function(ev){ev.preventDefault();var ar=lang==="ar",f=this,bad=0;
+[["name","اسمك"],["phone","رقم الموبايل"],["city","المدينة"],["address","العنوان"]].forEach(function(x){var el=f.querySelector("[name="+x[0]+"]");var ok=el.value.trim().length>1;
+if(x[0]==="phone")ok=/[0-9]{8,}/.test(el.value.replace(/[^0-9]/g,""));el.closest(".fld").classList.toggle("bad",!ok);if(!ok)bad++});
+if(bad){document.getElementById("ofm").textContent=ar?"كمّل البيانات الناقصة.":"Please fill the missing details.";return}
+var b=document.getElementById("ofb");b.disabled=true;b.textContent=ar?"بيتبعت...":"Sending...";
+var fd=new FormData(f);fd.append("page","PAVO v2");
+fetch(OFENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;
+f.querySelectorAll("input,textarea").forEach(function(i){if(i.type!=="hidden"&&i.name!=="_gotcha")i.value=""});
+b.textContent=ar?"تم":"Sent";document.getElementById("ofm").textContent=ar?"وصلنا طلبك، هنكلمك لتأكيد السعر والتوصيل.":"We have your order. We will contact you to confirm the price and delivery."})
+.catch(function(){b.disabled=false;b.textContent=ar?"ابعت الطلب":"Send order";document.getElementById("ofm").textContent=ar?"حصلت مشكلة، جرّب تاني.":"Something went wrong, please try again."})});
+var AR={"ÉQUUS":"ÉQUUS","Oil Canvas & Horse Sculpture":"لوحة زيت ومنحوتة حصان","EGP 6,000":"٦٬٠٠٠ جنيه","EGP 5,000":"٥٬٠٠٠ جنيه","EGP 4,500":"٤٬٥٠٠ جنيه","EGP 4,000":"٤٬٠٠٠ جنيه","EGP 3,000":"٣٬٠٠٠ جنيه","EGP 2,000":"٢٬٠٠٠ جنيه",
+"BALLERINA AND HAND-DRAWN ART":"كوليكشن الباليرينا والرسمة اليدوية","Blue ballerina sculpture with a hand-drawn framed artwork":"باليرينا زرقاء مع رسمة يدوية في برواز",
+"FRAMED HAND-DRAWN ARTWORK":"لوحة مرسومة باليد في برواز","Ink drawing in a black frame":"رسمة بالحبر في برواز أسود",
+"ÉTOILE":"ÉTOILE","The Dancing Star":"النجمة الراقصة","ALIEN":"ALIEN","Wall-mounted sculpture":"منحوتة جدارية","Price on request":"السعر عند الطلب",
+"GOTHIC CHESS SET":"طقم شطرنج قوطي","The King, hand-finished 3D print":"الملك، مطبوع 3D بتشطيب يدوي","MODERN CHESS SET":"طقم شطرنج مودرن","Chess set with board, 3D printed":"طقم شطرنج مع الرقعة، مطبوع 3D",
+"GAZELLE":"غزالة","Two-tone sculpture, black and yellow":"منحوتة بلونين، أسود وأصفر","WHITE HORSE":"الحصان الأبيض","19 cm, hand-finished sculpture":"١٩ سم، منحوتة بتشطيب يدوي","GIRAFFE":"زرافة","Hand-finished sculpture":"منحوتة بتشطيب يدوي",
+"Sculpture & Décor · Est. 2026":"منحوتات وديكور · من ٢٠٢٦","Cairo / Everywhere":"القاهرة / كل مكان","© PAVŌ 2026":"© PAVŌ ٢٠٢٦","ART COLLECTION":"مجموعة فنية",
+"Every piece":"كل قطعة","is made":"بتتصنع","for your space.":"لمساحتك.","The collection":"المجموعة","The craft":"الصنعة","Enquire":"تواصل","Collection":"المجموعة","Craft":"الصنعة","3D":"3D","Order":"اطلب",
+"3D-printed sculpture and hand-finished pieces for spaces that deserve a statement. Designed and made to order in Egypt.":"منحوتات مطبوعة بالأبعاد الثلاثية وقطع بتشطيب يدوي للأماكن اللي تستاهل لمسة مميزة. تصميم وتصنيع حسب الطلب في مصر.",
+"View the collection":"تصفّح المجموعة","Made to order":"حسب الطلب","Order this piece":"اطلب هذه القطعة","01 — ÉQUUS, oil canvas & horse sculpture":"٠١ — ÉQUUS، لوحة زيت ومنحوتة حصان",
+"Made for you, one at a time.":"مصنوعة لك، قطعة قطعة.","Every piece is produced when you choose it, never pulled from a shelf.":"كل قطعة بتتصنع بعد ما تختارها، مش بتتسحب من على رف.",
+"Every piece is made to order in Egypt. Press Order on any piece to begin.":"كل قطعة بتتصنع حسب الطلب في مصر. اضغط «اطلب» على أي قطعة عشان تبدأ.",
+"Your name":"اسمك","Phone / WhatsApp":"الموبايل / واتساب","Colour you want":"اللون اللي عايزه","City":"المدينة","Address":"العنوان","Notes (optional)":"ملاحظات (اختياري)","Send order":"ابعت الطلب",
+"Choose your piece and confirm the price.":"اختار قطعتك وأكّد السعر.","Share your delivery details in Egypt.":"ابعت بيانات التوصيل داخل مصر.","We produce your piece to order.":"إحنا بنصنع قطعتك حسب الطلب.","It is delivered to your door.":"بتوصلك لحد باب البيت.",
+"PAVŌ · Art Collection":"PAVŌ · مجموعة فنية","© PAVŌ. Made to order in Egypt.":"© PAVŌ. صُنع حسب الطلب في مصر."};
+var ARN={equus:["ÉQUUS","لوحة زيت ومنحوتة حصان","٦٬٠٠٠ جنيه"],etoile:["ÉTOILE","النجمة الراقصة","٢٬٠٠٠ جنيه"],alien:["ALIEN","منحوتة جدارية","السعر عند الطلب"],chess:["طقم شطرنج قوطي","الملك، مطبوع 3D بتشطيب يدوي","٥٬٠٠٠ جنيه"],mchess:["طقم شطرنج مودرن","طقم شطرنج مع الرقعة، مطبوع 3D","٤٬٥٠٠ جنيه"],bd:["كوليكشن الباليرينا والرسمة اليدوية","باليرينا زرقاء مع رسمة يدوية في برواز","٦٬٠٠٠ جنيه"],gz:["غزالة","منحوتة بلونين، أسود وأصفر","٢٬٠٠٠ جنيه"],wh:["الحصان الأبيض","١٩ سم، منحوتة بتشطيب يدوي","٤٬٠٠٠ جنيه"],gf:["زرافة","منحوتة بتشطيب يدوي","٣٬٠٠٠ جنيه"],fa:["لوحة مرسومة باليد في برواز","رسمة بالحبر في برواز أسود","٢٬٠٠٠ جنيه"]};
+var lang=(function(){try{return localStorage.getItem("pavo-lang")||"en"}catch(e){return"en"}})(),cur=null;
+function applyLang(l){lang=l;var ar=l==="ar";document.documentElement.lang=l;document.documentElement.dir=ar?"rtl":"ltr";
+document.querySelectorAll("body *").forEach(function(n){if(n.children.length||!n.textContent.trim()||n.closest("#lg"))return;if(n.dataset.en===undefined){var t=n.textContent.trim();if(!(t in AR))return;n.dataset.en=t}n.textContent=ar?AR[n.dataset.en]:n.dataset.en});
+var g=document.getElementById("lg");if(g)g.textContent=ar?"English":"عربي";
+document.title=ar?"PAVŌ | مجموعة فنية (نسخة ٢)":"PAVŌ | Art Collection (v2)";
+var nl=document.querySelectorAll(".nav li a");["Collection","3D","Craft","Enquire"].forEach(function(k,i){if(nl[i])nl[i].textContent=ar?AR[k]:k});
+if(document.getElementById("md").classList.contains("open")&&cur)fillModal(cur)}
+document.getElementById("lg").addEventListener("click",function(){var l=lang==="ar"?"en":"ar";try{localStorage.setItem("pavo-lang",l)}catch(e){}applyLang(l)});
+document.querySelectorAll("img[data-b]").forEach(function(im){gimg(im.dataset.b,im)});
+applyLang(lang);
+</script>
+</body>
+</html>
