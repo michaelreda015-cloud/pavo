@@ -33,12 +33,12 @@ color:var(--gold2);padding:10px 16px;border-radius:99px;cursor:pointer}
 .hero{padding:56px 0 0;position:relative}
 .hero .kicker{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-h1{margin:0;font-weight:700;font-size:clamp(46px,11.4vw,150px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase}
+h1{margin:0;font-weight:700;font-size:clamp(46px,11.4vw,150px);line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
 h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}
 h1 .it{display:block;font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.03em;
-font-size:clamp(38px,9vw,118px);color:var(--gold2)}
+font-size:clamp(38px,9vw,118px);color:var(--gold2);margin-top:.05em}
 .heroimg{margin:34px 0 0;position:relative}
-.heroimg img{width:100%;height:clamp(320px,52vw,620px);object-fit:cover;filter:saturate(.95)}
+.heroimg img{width:100%;height:auto;filter:saturate(.98)}
 .heroimg .cap{position:absolute;left:0;bottom:-30px;background:var(--bg);padding-right:18px}
 .herofoot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:56px 0 70px;flex-wrap:wrap}
 .lede{max-width:46ch;font-size:15px;line-height:1.7;color:#cfc6b3;margin:0}
@@ -198,7 +198,7 @@ body[dir=rtl] .item .num{left:auto;right:14px}
 </div></div>
 <script>
 var G={equus:["eq-hero","eq-paint","eq-poster","eq-horse","eq-feat"],etoile:["etoile-1","etoile-4","etoile-2","etoile-3","etoile-5"],alien:["alien"],chess:["gc-3","gc-cover","gc-2"],mchess:["mc-1","mc-2","mc-3","mc-4","mc-5","mc-6","mc-7"],bd:["bd-1","bd-2","bd-3","bd-4","bd-5","bd-6"],gz:["gz-1","gz-2","gz-3"],wh:["wh-1","wh-2"],gf:["gf-1"],fa:["fa-1","fa-2","fa-3"]},IC={};
-function gimg(n,el){if(IC[n]){el.src=IC[n];return}fetch("../"+n+".txt").then(function(r){return r.text()}).then(function(t){IC[n]="data:image/jpeg;base64,"+t.trim();el.src=IC[n]})}
+function gimg(n,el){if(IC[n]){el.src=IC[n];return}var u=n.indexOf(".txt")>-1?n:"../"+n+".txt";fetch(u).then(function(r){return r.text()}).then(function(t){IC[n]="data:image/jpeg;base64,"+t.trim();el.src=IC[n]})}
 function pvShow(k,i){var m=document.getElementById("pvm");m.innerHTML="";var im=document.createElement("img");im.alt=PR[k][0];m.appendChild(im);gimg(G[k][i],im);document.querySelectorAll("#pvt button").forEach(function(b,j){b.classList.toggle("act",j===i)})}
 function pvOpen(k){var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("pvh").textContent=ar?a[0]:p[0];document.getElementById("pvs").textContent=ar?a[1]:p[1];document.getElementById("pvz").textContent=ar?a[2]:p[2];var o=document.getElementById("pvo");o.dataset.p=k;o.textContent=ar?"اطلب هذه القطعة":"Order this piece";document.querySelector("#pv .eyebrow").textContent=ar?"حسب الطلب":"Made to order";
 var t=document.getElementById("pvt");t.innerHTML="";G[k].forEach(function(n,i){var b=document.createElement("button");b.setAttribute("aria-label","Photo "+(i+1));var im=document.createElement("img");im.alt="";gimg(n,im);b.appendChild(im);b.onclick=function(){pvShow(k,i)};t.appendChild(b)});
