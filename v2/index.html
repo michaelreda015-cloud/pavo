@@ -229,7 +229,7 @@ else{off.style.display="none";frm.style.display="";if(st)st.style.display="";if(
 document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){fillModal(b.dataset.p);document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
 addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
 var ORDER_EMAIL="michaelreda015@gmail.com";
-var ORDER_LIVE=false;
+var ORDER_LIVE=true;
 var OFENDPOINT="https://formsubmit.co/ajax/"+ORDER_EMAIL;
 document.getElementById("of").addEventListener("submit",function(ev){ev.preventDefault();var ar=lang==="ar",f=this,bad=0;
 [["name","اسمك"],["phone","رقم الموبايل"],["city","المدينة"],["address","العنوان"]].forEach(function(x){var el=f.querySelector("[name="+x[0]+"]");var ok=el.value.trim().length>1;
