@@ -38,14 +38,14 @@ letter-spacing:.3em;color:var(--mu);text-transform:uppercase}
 <model-viewer id="mv" alt="Meditating giraffe sculpture" camera-controls touch-action="pan-y"
   interaction-prompt="none" shadow-intensity="0.9" shadow-softness="0.7" exposure="1.05"
   environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed"
-  ar-placement="floor" camera-orbit="35deg 72deg 0.42m" min-camera-orbit="auto 0deg auto"
+  ar-placement="floor" camera-orbit="18deg 78deg 0.40m" min-camera-orbit="auto 0deg auto"
   max-camera-orbit="auto 90deg auto" field-of-view="28deg"></model-viewer>
 <div id="prog">Loading the model…</div>
 <div id="note"></div>
 <div class="bar">
   <div class="name">MEDITATING GIRAFFE<span>10 cm · made to order</span></div>
   <p class="hint">Turn it with one finger. Tap the button to place it in your room at its real size.</p>
-  <button id="arbtn" hidden>View it in your room</button>
+  <button id="arbtn">View it in your room</button>
 </div>
 <script>
 var mv=document.getElementById('mv'),prog=document.getElementById('prog'),note=document.getElementById('note'),arb=document.getElementById('arbtn');
@@ -53,7 +53,7 @@ function b64ToBlob(t){var bin=atob(t.replace(/\s/g,'')),n=bin.length,u=new Uint8
 fetch('../giraffe.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
   var url=URL.createObjectURL(b64ToBlob(t));mv.src=url;prog.style.display='none';
 }).catch(function(){prog.style.display='none';note.textContent='The model did not load. Please check your connection and reload.'});
-mv.addEventListener('load',function(){if(mv.canActivateAR){arb.hidden=false}});
+
 arb.addEventListener('click',function(){if(mv.canActivateAR)mv.activateAR();else note.textContent='This phone cannot open AR here. Open the page in Chrome on Android or Safari on iPhone.'});
 </script>
 </body>
