@@ -190,6 +190,7 @@ html[dir=rtl] .item .num{left:auto;right:14px}
 </div></div>
 
 <div id="md" role="dialog" aria-modal="true"><div class="mbox"><button class="x" id="mx" aria-label="Close">&times;</button><p class="eyebrow">Order</p><h3 id="mt"></h3><p class="sub" id="ms"></p>
+<div id="ofoff" style="display:none;border:1px solid var(--line);padding:18px 16px;margin:6px 0 4px;font-size:13.5px;line-height:1.65;color:#cfc6b3"></div>
 <div class="mprice"><strong id="mp"></strong><span>Made to order</span></div>
 <ol class="steps"><li>Choose your piece and confirm the price.</li><li>Share your delivery details in Egypt.</li><li>We produce your piece to order.</li><li>It is delivered to your door.</li></ol>
 <form id="of" novalidate>
@@ -221,20 +222,26 @@ var PR={equus:["ÉQUUS","Oil Canvas & Horse Sculpture","EGP 6,000"],etoile:["ÉT
 function fillModal(k){cur=k;var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("mt").textContent=ar?a[0]:p[0];document.getElementById("ms").textContent=ar?a[1]:p[1];document.getElementById("mp").textContent=ar?a[2]:p[2];
 document.getElementById("ofp").value=p[0];document.getElementById("ofz").value=ar?a[2]:p[2];document.getElementById("ofl").value=lang;
 document.getElementById("ofb").disabled=false;document.getElementById("ofb").textContent=ar?"ابعت الطلب":"Send order";
-document.getElementById("ofm").textContent=ar?"بنستلم طلبك ونأكد السعر والتوصيل معاك على طول.":"We receive your order and confirm the price and delivery with you directly."}
+document.getElementById("ofm").textContent=ar?"بنستلم طلبك ونأكد السعر والتوصيل معاك على طول.":"We receive your order and confirm the price and delivery with you directly.";
+var off=document.getElementById("ofoff"),frm=document.getElementById("of"),st=document.querySelector("#md .steps"),pr=document.querySelector("#md .mprice");
+if(!ORDER_LIVE){off.style.display="block";off.textContent=ar?"الطلب لسه مش متاح. الموقع لسه بيتجهز ومفيش أي حاجة بتتبعت دلوقتي. جرّب تاني قريب.":"Ordering is not open yet. The shop is still being set up, so nothing is sent yet. Please check back shortly.";frm.style.display="none";if(st)st.style.display="none";if(pr)pr.style.display="none"}
+else{off.style.display="none";frm.style.display="";if(st)st.style.display="";if(pr)pr.style.display=""}}
 document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){fillModal(b.dataset.p);document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
 addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
-var OFENDPOINT="https://formsubmit.co/ajax/michaelreda015@gmail.com";
+var ORDER_EMAIL="michaelreda015@gmail.com";
+var ORDER_LIVE=false;
+var OFENDPOINT="https://formsubmit.co/ajax/"+ORDER_EMAIL;
 document.getElementById("of").addEventListener("submit",function(ev){ev.preventDefault();var ar=lang==="ar",f=this,bad=0;
 [["name","اسمك"],["phone","رقم الموبايل"],["city","المدينة"],["address","العنوان"]].forEach(function(x){var el=f.querySelector("[name="+x[0]+"]");var ok=el.value.trim().length>1;
 if(x[0]==="phone")ok=/[0-9]{8,}/.test(el.value.replace(/[^0-9]/g,""));el.closest(".fld").classList.toggle("bad",!ok);if(!ok)bad++});
 if(bad){document.getElementById("ofm").textContent=ar?"كمّل البيانات الناقصة.":"Please fill the missing details.";return}
 var b=document.getElementById("ofb");b.disabled=true;b.textContent=ar?"بيتبعت...":"Sending...";
 var fd=new FormData(f);fd.append("page","PAVO v2");
-fetch(OFENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;
+fetch(OFENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).then(function(r){return r.text().then(function(t){var ok=false;try{var j=JSON.parse(t);ok=(j&&(j.success===true||j.success==="true"))}catch(e){}
+if(!r.ok||!ok)throw 0;return 1})}).then(function(){
 f.querySelectorAll("input,textarea").forEach(function(i){if(i.type!=="hidden"&&i.name!=="_gotcha")i.value=""});
 b.textContent=ar?"تم":"Sent";document.getElementById("ofm").textContent=ar?"وصلنا طلبك، هنكلمك لتأكيد السعر والتوصيل.":"We have your order. We will contact you to confirm the price and delivery."})
-.catch(function(){b.disabled=false;b.textContent=ar?"ابعت الطلب":"Send order";document.getElementById("ofm").textContent=ar?"حصلت مشكلة، جرّب تاني.":"Something went wrong, please try again."})});
+.catch(function(){b.disabled=false;b.textContent=ar?"ابعت الطلب":"Send order";document.getElementById("ofm").textContent=ar?"طلبك ماقوصلش. مفيش حاجة اتبعتت. جرّب تاني.":"Your order did not go through. Nothing was sent. Please try again."})});
 var AR={"ÉQUUS":"ÉQUUS","Oil Canvas & Horse Sculpture":"لوحة زيت ومنحوتة حصان","EGP 6,000":"٦٬٠٠٠ جنيه","EGP 5,000":"٥٬٠٠٠ جنيه","EGP 4,500":"٤٬٥٠٠ جنيه","EGP 4,000":"٤٬٠٠٠ جنيه","EGP 3,000":"٣٬٠٠٠ جنيه","EGP 2,000":"٢٬٠٠٠ جنيه",
 "BALLERINA AND HAND-DRAWN ART":"كوليكشن الباليرينا والرسمة اليدوية","Blue ballerina sculpture with a hand-drawn framed artwork":"باليرينا زرقاء مع رسمة يدوية في برواز",
 "FRAMED HAND-DRAWN ARTWORK":"لوحة مرسومة باليد في برواز","Ink drawing in a black frame":"رسمة بالحبر في برواز أسود",
