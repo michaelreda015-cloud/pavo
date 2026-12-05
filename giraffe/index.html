@@ -50,7 +50,7 @@ letter-spacing:.3em;color:var(--mu);text-transform:uppercase}
 <script>
 var mv=document.getElementById('mv'),prog=document.getElementById('prog'),note=document.getElementById('note'),arb=document.getElementById('arbtn');
 function b64ToBlob(t){var bin=atob(t.replace(/\s/g,'')),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:'model/gltf-binary'})}
-fetch('../giraffe.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+fetch('../giraffe.txt?v=2').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
   var url=URL.createObjectURL(b64ToBlob(t));mv.src=url;prog.style.display='none';
 }).catch(function(){prog.style.display='none';note.textContent='The model did not load. Please check your connection and reload.'});
 
