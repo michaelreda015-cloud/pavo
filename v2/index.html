@@ -14,6 +14,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-web
 body[dir=rtl]{font-family:var(--arabic)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.beam{position:fixed;left:50%;top:-35%;width:150vmax;height:150vmax;margin-left:-75vmax;z-index:0;pointer-events:none;background:conic-gradient(from 160deg at 50% 50%,transparent 0 38%,rgba(224,184,98,.06) 44%,transparent 50% 62%,rgba(180,140,70,.045) 68%,transparent 74% 100%);animation:spin 110s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--x,50%) var(--y,28%),rgba(217,184,120,.09),transparent 62%)}
+.topbar,header,.hero,section,footer{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.beam{animation:none}}
 .wrap{width:min(1440px,100% - 48px);margin-inline:auto}
 .mono{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
 .rule{height:1px;background:var(--line);width:100%}
@@ -33,10 +39,10 @@ color:var(--gold2);padding:10px 16px;border-radius:99px;cursor:pointer}
 .hero{padding:56px 0 0;position:relative}
 .hero .kicker{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-h1{margin:0;font-weight:700;font-size:clamp(46px,11.4vw,150px);line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
+h1{margin:0;font-weight:700;font-size:clamp(46px,11.4vw,150px);line-height:1.04;letter-spacing:-.055em;text-transform:uppercase}
 h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--gold);display:block}
 h1 .it{display:block;font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.03em;
-font-size:clamp(38px,9vw,118px);color:var(--gold2);margin-top:.05em}
+font-size:clamp(38px,9vw,118px);line-height:1.06;color:var(--gold2);margin-top:.02em}
 .heroimg{margin:34px 0 0;position:relative}
 .heroimg img{width:100%;height:auto;filter:saturate(.98)}
 .heroimg .cap{position:absolute;left:0;bottom:-30px;background:var(--bg);padding-right:18px}
@@ -123,11 +129,15 @@ font:400 15px/1.45 var(--sans);padding:12px 14px;outline:none;resize:vertical}
  .grid{grid-template-columns:1fr;gap:44px}
  .herofoot{padding:40px 0 50px}
 }
+body[dir=rtl] h1{font-family:var(--arabic);letter-spacing:0;text-transform:none;line-height:1.24;font-weight:700}
+body[dir=rtl] h1 .out{-webkit-text-stroke-width:1px}
+body[dir=rtl] h1 .it{font-family:var(--arabic);font-style:normal;letter-spacing:0;line-height:1.34;margin-top:.06em}
 body[dir=rtl] .pvi2{padding:64px 0 64px 56px}
 body[dir=rtl] .item .num{left:auto;right:14px}
 </style>
 </head>
 <body id="top">
+<div class="beam"></div><canvas id="bg3d"></canvas><div id="glow"></div>
 <div class="topbar"><div class="wrap"><span class="mono">Cairo / Everywhere</span><span class="mono">© PAVŌ 2026</span></div></div>
 <header><div class="wrap">
   <a class="mark" href="#top">pavō<small>ART COLLECTION</small></a>
@@ -250,6 +260,51 @@ if(document.getElementById("md").classList.contains("open")&&cur)fillModal(cur)}
 document.getElementById("lg").addEventListener("click",function(){var l=lang==="ar"?"en":"ar";try{localStorage.setItem("pavo-lang",l)}catch(e){}applyLang(l)});
 document.querySelectorAll("img[data-b]").forEach(function(im){gimg(im.dataset.b,im)});
 applyLang(lang);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+try{
+var cv=document.getElementById("bg3d"),mob=innerWidth<860;
+var R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:true,powerPreference:"high-performance"});
+R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:1.75));R.setSize(innerWidth,innerHeight,false);
+R.shadowMap.enabled=!mob;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.02;
+var sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0a0907,16,44);
+var pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+var cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,90);cam.position.set(0,0,14);
+var key=new THREE.DirectionalLight(0xffe2ad,2.1);key.position.set(-6,9,8);
+if(!mob){key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=9;key.shadow.bias=-.0004;
+var sh=key.shadow.camera;sh.left=-18;sh.right=18;sh.top=18;sh.bottom=-18;sh.near=1;sh.far=44;}
+sc.add(key);sc.add(new THREE.AmbientLight(0x2a2418,.55));
+var rim=new THREE.PointLight(0xffcf8a,10,34);rim.position.set(10,-5,4);sc.add(rim);
+var wall=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.ShadowMaterial({opacity:.42}));wall.position.z=-8;wall.receiveShadow=true;sc.add(wall);
+var gold=new THREE.MeshStandardMaterial({color:0xd9b878,metalness:1,roughness:.24,envMapIntensity:1.2});
+var gold2=new THREE.MeshStandardMaterial({color:0xf0dca8,metalness:.95,roughness:.3,envMapIntensity:1.1});
+var bronze=new THREE.MeshStandardMaterial({color:0x2a2318,metalness:.7,roughness:.35,envMapIntensity:.8});
+var geos=[new THREE.TorusKnotGeometry(.9,.26,160,20),new THREE.IcosahedronGeometry(1.1,1),new THREE.TorusGeometry(1,.24,20,56),new THREE.OctahedronGeometry(1.05),new THREE.SphereGeometry(.85,40,28),new THREE.DodecahedronGeometry(1)];
+var mats=[gold,bronze,gold2,gold,bronze,gold2];
+var spec=[[-13.5,4.6,-2,0,1.0],[13.4,3.6,-4,1,1.15],[-13.8,-4.4,-3,2,1.05],[13.6,-4.8,-1,3,.95],[-16,0.2,-7,4,1.5],[16.5,-.6,-8,5,1.35],[-6.2,7.2,-11,0,1.0],[6.4,-7.4,-9,2,.9]];
+if(mob){spec=[[-6.4,4.2,-3,0,.75],[6.6,2.6,-4,2,.7],[-6.8,-5,-3,3,.65],[6.8,-6.4,-5,1,.7],[0,7.6,-9,4,.9]]}
+var objs=[];spec.forEach(function(s,i){var m=new THREE.Mesh(geos[s[3]],mats[i%mats.length]);m.position.set(s[0],s[1],s[2]);m.scale.setScalar(s[4]);m.castShadow=true;
+m.userData={x:m.position.x,y:m.position.y,ph:Math.random()*6.28,sp:.12+Math.random()*.3,d:(-s[2])/12};sc.add(m);objs.push(m)});
+var N=mob?70:200,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);
+for(var i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*40;pa[i*3+1]=(Math.random()-.5)*26;pa[i*3+2]=-12+Math.random()*18}
+pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
+sc.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xf3d796,size:.06,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending})));
+var mx=0,my=0,smx=0,smy=0,sy=0,ssy=0,gx=50,gy=28,glow=document.getElementById("glow");
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;gx=e.clientX/innerWidth*100;gy=e.clientY/innerHeight*100;
+if(glow){glow.style.setProperty("--x",gx+"%");glow.style.setProperty("--y",gy+"%")}},{passive:true});
+addEventListener("scroll",function(){sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)},{passive:true});
+addEventListener("resize",function(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,clk=new THREE.Clock();
+function tick(){var t=clk.getElapsedTime();smx+=(mx-smx)*.05;smy+=(my-smy)*.05;ssy+=(sy-ssy)*.06;
+cam.position.x=smx*3;cam.position.y=-smy*2-ssy*9;cam.position.z=14-ssy*2.5;cam.lookAt(smx*.6,-ssy*9,0);key.position.x=-6+smx*6;
+objs.forEach(function(m){var u=m.userData;m.position.y=u.y+Math.sin(t*u.sp*2+u.ph)*.55-ssy*u.d*4;m.position.x=u.x+Math.cos(t*u.sp+u.ph)*.3;
+m.rotation.x=t*u.sp*.85+u.ph;m.rotation.y=t*u.sp*1.15});
+R.render(sc,cam);if(!reduce)requestAnimationFrame(tick)}
+tick();
+}catch(e){console.warn("3D background unavailable",e)}
 </script>
 </body>
 </html>
