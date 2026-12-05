@@ -40,7 +40,7 @@ section,header,footer,.strip{position:relative;z-index:2}
 .ph img{filter:contrast(1.04) saturate(1.05)}
 .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(460px circle at var(--gx,50%) var(--gy,50%),rgba(255,236,190,.28),transparent 55%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
 .card.on .shine{opacity:1}
-.r34{aspect-ratio:675/900}.r1{aspect-ratio:760/832}.r11{aspect-ratio:1/1}
+.r34{aspect-ratio:675/900}.r1{aspect-ratio:760/832}.r11{aspect-ratio:1/1}.r43{aspect-ratio:1238/928}
 .hero .tilt{width:min(440px,78vw,calc(76vh*0.75));justify-self:center}
 .strip{display:flex;overflow:hidden;border-block:1px solid var(--ln);background:#09080a;white-space:nowrap}
 .strip div{display:flex;animation:mq 30s linear infinite}
@@ -145,6 +145,7 @@ html[lang=ar] .feat dl div{text-align:right}html[lang=ar] .mbox .x{left:18px;rig
 <div class="grid" id="grid">
 <div class="item rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../horse.txt" alt="ÉQUUS"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉQUUS</h3><p class="sub">The Elevated Horse</p></div><button class="pr ord" data-p="equus">Order</button></div></div>
 <div class="item rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-1.txt" alt="Étoile" style="object-fit:cover"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p></div><button class="pr ord" data-p="etoile">Order</button></div></div>
+<div class="item rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r43"><img data-b="../alien.txt" alt="ALIEN, a wall-mounted alien sculpture emerging from a stone wall"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ALIEN</h3><p class="sub">Wall-mounted sculpture</p></div><button class="pr ord" data-p="alien">Order</button></div></div>
 <div class="item soon rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-4.txt" alt="Étoile on marble"></div><span class="tag">Gallery</span><div class="shine"></div></div></div><div class="meta"><div><h3>Étoile, in situ</h3><p class="sub">On a marble surface</p></div></div></div>
 <div class="item soon rv" data-c="chess"><div class="tilt"><div class="card"><div class="ph r34"><b>Gothic Chess</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Gothic Chess Set</h3><p class="sub">Any colour, any size</p></div></div></div>
 <div class="item soon rv" data-c="wall"><div class="tilt"><div class="card"><div class="ph r34"><b>Paintings</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Wall pieces</h3><p class="sub">Painted panels</p></div></div></div>
@@ -154,8 +155,8 @@ html[lang=ar] .feat dl div{text-align:right}html[lang=ar] .mbox .x{left:18px;rig
 
 <section class="sec viewer" id="viewer">
 <div class="head rv"><p class="eyebrow">3D Viewer</p><h2>Turn it in your hands.</h2><p>Drag to rotate, scroll or pinch to zoom. Every piece in the collection will get its own live 3D model.</p></div>
-<div class="vwrap rv" id="vw"><div class="vcta"><div><p>Gothic chess queen · live 3D model</p><button class="btn" id="vgo">Open 3D viewer</button></div></div></div>
-<div class="vlist rv"><span class="ok">Gothic queen · live</span><span>ÉQUUS · 3D soon</span><span>Étoile · 3D soon</span></div>
+<div class="vwrap rv" id="vw"><div class="vcta"><div><p>Choose a model to explore in 3D</p><button class="btn" id="vgo">Gothic queen</button> <button class="btn" id="vga">Alien</button></div></div></div>
+<div class="vlist rv"><span class="ok">Gothic queen · live</span><span class="ok">Alien · live</span><span>ÉQUUS · 3D soon</span><span>Étoile · 3D soon</span></div>
 </section>
 
 <section class="sec craft" id="craft"><div class="head rv"><p class="eyebrow">The Craft</p><h2>Made for you, one at a time.</h2></div>
@@ -167,7 +168,7 @@ html[lang=ar] .feat dl div{text-align:right}html[lang=ar] .mbox .x{left:18px;rig
 <ol class="steps"><li>Choose your piece and confirm the price.</li><li>Share your delivery details in Egypt.</li><li>We produce your piece to order.</li><li>It is delivered to your door.</li></ol>
 <a class="btn" id="mw" href="https://wa.me/201015818129" target="_blank" rel="noopener">Order on WhatsApp</a><p class="mnote">You will be taken to WhatsApp with your order message ready.</p></div></div>
 <script>
-var PR={equus:["ÉQUUS","The Elevated Horse","EGP 6,000"],etoile:["ÉTOILE","The Dancing Star","EGP 2,000"]};
+var PR={equus:["ÉQUUS","The Elevated Horse","EGP 6,000"],etoile:["ÉTOILE","The Dancing Star","EGP 2,000"],alien:["ALIEN","Wall-mounted sculpture","Price on request"]};
 document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){fillModal(b.dataset.p);document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
 addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
 
@@ -185,9 +186,9 @@ var AR={"Collection":"المجموعة","3D":"ثلاثي الأبعاد","Craft"
 "The Craft":"الصنعة","Made for you, one at a time.":"مصنوعة لك، قطعة قطعة.","Every piece is produced when you choose it, never pulled from a shelf.":"كل قطعة بتتصنع بعد ما تختارها، مش بتتسحب من على رف.","Modern fabrication gives each form its precise, fluid lines.":"التصنيع الحديث بيدّي كل شكل خطوطه الدقيقة الانسيابية.","Designed and produced in Egypt, available to customers in Egypt.":"تصميم وإنتاج مصري، ومتاحة للعملاء داخل مصر.",
 "Every piece is made to order in Egypt. Press Order on any piece to begin.":"كل قطعة بتتصنع حسب الطلب في مصر. اضغط «اطلب» على أي قطعة عشان تبدأ.",
 "PAVŌ · Art Collection":"PAVŌ · مجموعة فنية","© PAVŌ. Made to order in Egypt.":"© PAVŌ. صُنع حسب الطلب في مصر.",
-"Choose your piece and confirm the price.":"اختار قطعتك وأكّد السعر.","Share your delivery details in Egypt.":"ابعت بيانات التوصيل داخل مصر.","We produce your piece to order.":"إحنا بنصنع قطعتك حسب الطلب.","It is delivered to your door.":"بتوصلك لحد باب البيت.","Order on WhatsApp":"اطلب عبر واتساب","You will be taken to WhatsApp with your order message ready.":"هتتحوّل لواتساب ورسالة الطلب جاهزة."};
+"Choose your piece and confirm the price.":"اختار قطعتك وأكّد السعر.","Share your delivery details in Egypt.":"ابعت بيانات التوصيل داخل مصر.","We produce your piece to order.":"إحنا بنصنع قطعتك حسب الطلب.","It is delivered to your door.":"بتوصلك لحد باب البيت.","Wall-mounted sculpture":"منحوتة جدارية","Choose a model to explore in 3D":"اختار مجسم عشان تشوفه 3D","Gothic queen":"الملكة القوطية","Alien":"Alien","Alien · live":"Alien · متاح","Order on WhatsApp":"اطلب عبر واتساب","You will be taken to WhatsApp with your order message ready.":"هتتحوّل لواتساب ورسالة الطلب جاهزة."};
 var ARH={"h1":'<span>الفن</span><br><span>بيعيش</span> <em>هنا.</em>',"#enquire h2":'الفن بيعيش <span>هنا.</span>'};
-var ARN={equus:["ÉQUUS","الحصان المرتفع","٦٬٠٠٠ جنيه"],etoile:["ÉTOILE","النجمة الراقصة","٢٬٠٠٠ جنيه"]};
+var ARN={equus:["ÉQUUS","الحصان المرتفع","٦٬٠٠٠ جنيه"],etoile:["ÉTOILE","النجمة الراقصة","٢٬٠٠٠ جنيه"],alien:["ALIEN","منحوتة جدارية","السعر عند الطلب"]};
 var lang=(function(){try{return localStorage.getItem("pavo-lang")||"en"}catch(e){return"en"}})(),cur=null;
 function leaves(){return document.querySelectorAll("body *:not(script):not(style):not(canvas):not(svg)")}
 function applyLang(l){lang=l;var ar=l==="ar";document.documentElement.lang=l;document.documentElement.dir=ar?"rtl":"ltr";
@@ -199,7 +200,7 @@ var nl=document.querySelectorAll(".nav li a");["Collection","3D","Craft","Enquir
 document.querySelectorAll(".dd,dd,dt").forEach(function(){});
 if(document.getElementById("md").classList.contains("open")&&cur)fillModal(cur)}
 function fillModal(k){cur=k;var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("mt").textContent=p[0];document.getElementById("ms").textContent=ar?a[1]:p[1];document.getElementById("mp").textContent=ar?a[2]:p[2];
-var msg=ar?"أهلاً PAVŌ، عايز أطلب "+p[0]+" ("+a[2]+")."+"":"Hello PAV\u014c, I would like to order "+p[0]+" ("+p[2]+").";document.getElementById("mw").href="https://wa.me/201015818129?text="+encodeURIComponent(msg)}
+var msg=ar?"أهلاً PAVŌ، عايز أطلب "+p[0]+(k==="alien"?" (ممكن تبعتلي السعر؟)":" ("+a[2]+")")+".":"Hello PAV\u014c, I would like to order "+p[0]+(k==="alien"?" (please send me the price).":" ("+p[2]+").");document.getElementById("mw").href="https://wa.me/201015818129?text="+encodeURIComponent(msg)}
 document.getElementById("lg").addEventListener("click",function(){var l=lang==="ar"?"en":"ar";try{localStorage.setItem("pavo-lang",l)}catch(e){}applyLang(l)});
 if(lang==="ar")applyLang("ar");
 document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})});
@@ -220,7 +221,7 @@ c.style.setProperty("--gx",((x+.5)*100)+"%");c.style.setProperty("--gy",((y+.5)*
 t.style.setProperty("--fx",(x*-22)+"px");t.style.setProperty("--fy",(y*-22)+"px")});
 t.addEventListener("mouseleave",function(){c.classList.remove("on");t.classList.remove("on");c.style.transform="";t.style.setProperty("--fx","0px");t.style.setProperty("--fy","0px")})})}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("act",x===b)});var f=b.dataset.f;document.querySelectorAll("#grid .item").forEach(function(i){i.classList.toggle("hide",f!=="all"&&i.dataset.c!==f)})});
-document.getElementById("vgo").addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://michaelreda015-cloud.github.io/sop-writing/pavo/viewer-preview/";f.title="3D viewer";f.allow="fullscreen";document.getElementById("vw").innerHTML="";document.getElementById("vw").appendChild(f)});
+function openV(u){var f=document.createElement("iframe");f.src=u;f.title="3D viewer";f.allow="fullscreen";document.getElementById("vw").innerHTML="";document.getElementById("vw").appendChild(f)}var VB="https://michaelreda015-cloud.github.io/sop-writing/pavo/viewer-preview/";document.getElementById("vgo").addEventListener("click",function(){openV(VB)});document.getElementById("vga").addEventListener("click",function(){openV(VB+"alien/"+(lang==="ar"?"?lang=ar":""))});
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
