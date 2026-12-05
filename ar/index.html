@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PAVŌ | See it in your room</title>
+<style>
+:root{--gold:#d9b878;--gold2:#f0dca8;--ink:#0a0907;--mu:#9a927f;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#070605;color:#f4efe6;font-family:var(--sans);overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden;background:#0b0a08;touch-action:none}
+#cam,#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b0a08}
+#bg{display:none}
+#horse{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:42%;width:auto;
+cursor:grab;filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));touch-action:none;user-select:none;-webkit-user-drag:none}
+#horse.drag{cursor:grabbing}
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+padding:16px 18px;background:linear-gradient(#000c,#0000)}
+.mark{font:400 22px/1 var(--serif);letter-spacing:.16em}
+.mark small{display:block;font:500 8px/1 var(--sans);letter-spacing:.34em;color:var(--mu);margin-top:6px}
+.pill{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);
+border:1px solid rgba(217,184,120,.45);border-radius:99px;padding:9px 14px;background:#0009}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+background:linear-gradient(#0000,#000d 55%);display:flex;flex-direction:column;gap:12px;align-items:center}
+.hint{font:400 12px/1.5 var(--sans);color:#cfc6b3;text-align:center;max-width:420px}
+.hint b{color:var(--gold2);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:15px 22px;border-radius:2px;
+border:1px solid var(--gold);background:linear-gradient(180deg,#f0dca8,#d9b878);color:#14110b;cursor:pointer}
+.btn.ghost{background:#0000;color:var(--gold2)}
+#shot{position:fixed;inset:0;z-index:9;background:#070605;display:none;flex-direction:column}
+#shot.on{display:flex}
+#shot img{width:100%;flex:1;object-fit:contain;background:#070605}
+#shot .bar{position:static;background:#070605}
+#note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;text-align:center;
+max-width:300px;font:400 13px/1.6 var(--sans);color:#cfc6b3;display:none}
+#note.on{display:block}
+.lbl{font:500 10px/1 var(--sans);letter-spacing:.2em;color:var(--mu);text-transform:uppercase}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="cam" playsinline autoplay muted></video>
+  <img id="bg" alt="">
+  <img id="horse" alt="White horse sculpture">
+  <div id="note"></div>
+</div>
+<header>
+  <div class="mark">pavō<small>SEE IT IN YOUR ROOM</small></div>
+  <a class="pill" href="../preview/">Back</a>
+</header>
+<div class="bar">
+  <p class="hint">Point your camera at the spot, then <b>drag</b> the horse and <b>pinch</b> to match the real size. It is 19 cm tall.</p>
+  <div class="row">
+    <button class="btn" id="cap">Take a photo</button>
+    <button class="btn ghost" id="upl">Use a room photo</button>
+  </div>
+</div>
+<div id="shot"><img id="shotimg" alt="Your room with the horse">
+  <div class="bar"><p class="hint">Long-press the photo to save or share it.</p>
+  <div class="row"><button class="btn" id="again">Take another</button><a class="btn ghost" href="../preview/">Back to the piece</a></div></div>
+</div>
+<input type="file" id="file" accept="image/*" capture="environment">
+<script>
+var $=function(i){return document.getElementById(i)};
+var H=$("horse"),CAM=$("cam"),BG=$("bg"),NOTE=$("note");
+function src(n){return fetch("../"+n+".txt").then(function(r){return r.text()}).then(function(t){return "data:image/png;base64,"+t.trim()})}
+src("whcut").then(function(u){H.src=u}).catch(function(){});
+var demo=/[?&]demo/.test(location.search);
+var scale=1,ox=0,oy=0,dragging=false,px=0,py=0,pinch=0,pinchS=1;
+function apply(){H.style.transform="translate(calc(-50% + "+ox+"px),calc(-50% + "+oy+"px)) scale("+scale+")"}
+H.addEventListener("pointerdown",function(e){dragging=true;px=e.clientX;py=e.clientY;H.classList.add("drag");H.setPointerCapture(e.pointerId)});
+H.addEventListener("pointermove",function(e){if(!dragging)return;ox+=e.clientX-px;oy+=e.clientY-py;px=e.clientX;py=e.clientY;apply()});
+H.addEventListener("pointerup",function(){dragging=false;H.classList.remove("drag")});
+H.addEventListener("wheel",function(e){e.preventDefault();scale=Math.max(.25,Math.min(3,scale*(e.deltaY<0?1.07:.93)));apply()},{passive:false});
+$("stage").addEventListener("touchmove",function(e){if(e.touches.length===2){e.preventDefault();
+var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+if(!pinch){pinch=d;pinchS=scale}else{scale=Math.max(.25,Math.min(3,pinchS*d/pinch));apply()}}},{passive:false});
+$("stage").addEventListener("touchend",function(){pinch=0});
+function say(t){NOTE.innerHTML=t;NOTE.classList.add("on")}
+function hide(){NOTE.classList.remove("on")}
+function useBg(u){BG.src=u;BG.style.display="block";CAM.style.display="none";hide();H.style.display="block"}
+if(demo){src("gc-2").then(useBg)}
+else{
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920}},audio:false})
+    .then(function(s){CAM.srcObject=s;hide()})
+    .catch(function(){say("The camera did not open.<br>Use a room photo instead and the horse will sit on top of it.")});
+  } else say("This browser has no camera access.<br>Use a room photo instead.");
+}
+$("upl").addEventListener("click",function(){$("file").click()});
+$("file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){useBg(r.result)};r.readAsDataURL(f)});
+$("cap").addEventListener("click",function(){
+  var W=1080,Hh=Math.round(W*(window.innerHeight/window.innerWidth));
+  var c=document.createElement("canvas");c.width=W;c.height=Hh;var x=c.getContext("2d");
+  var base=(BG.style.display==="block")?BG:CAM;
+  try{
+    var bw=base.videoWidth||base.naturalWidth, bh=base.videoHeight||base.naturalHeight;
+    var s=Math.max(W/bw,Hh/bh), dw=bw*s, dh=bh*s;
+    x.drawImage(base,(W-dw)/2,(Hh-dh)/2,dw,dh);
+    var hr=H.getBoundingClientRect(), st=$("stage").getBoundingClientRect();
+    var k=W/st.width;
+    var hw=hr.width*k, hh=hr.height*k;
+    x.drawImage(H,(hr.left-st.left)*k,(hr.top-st.top)*k,hw,hh);
+    $("shotimg").src=c.toDataURL("image/jpeg",.9);$("shot").classList.add("on");
+  }catch(err){say("Could not take the photo. Use a room photo instead.")}
+});
+$("again").addEventListener("click",function(){$("shot").classList.remove("on")});
+</script>
+</body>
+</html>
