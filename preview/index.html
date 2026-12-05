@@ -160,7 +160,7 @@ html[lang=ar] .feat dl div{text-align:right}html[lang=ar] .mbox .x{left:18px;rig
 <a class="btn" id="mw" href="https://wa.me/201015818129" target="_blank" rel="noopener">Order on WhatsApp</a><p class="mnote">You will be taken to WhatsApp with your order message ready.</p></div></div>
 <script>
 
-var G={equus:["eq-hero","eq-paint","eq-poster","eq-horse","eq-feat"],etoile:["etoile-1","etoile-4","etoile-2","etoile-3","etoile-5"],alien:["alien"],chess:["gc-3"]},V3={equus:"model3/",alien:"alien/"},IC={};
+var G={equus:["eq-hero","eq-paint","eq-poster","eq-horse","eq-feat"],etoile:["etoile-1","etoile-4","etoile-2","etoile-3","etoile-5"],alien:["alien"],chess:["gc-3","gc-cover","gc-2"]},V3={equus:"model3/",alien:"alien/"},IC={};
 function gimg(n,el){if(IC[n]){el.src=IC[n];return}fetch("../"+n+".txt").then(function(r){return r.text()}).then(function(t){IC[n]="data:image/jpeg;base64,"+t.trim();el.src=IC[n]})}
 function pvShow(k,i){var m=document.getElementById("pvm");m.innerHTML="";var im=document.createElement("img");im.alt=PR[k][0];m.appendChild(im);gimg(G[k][i],im);document.querySelectorAll("#pvt button").forEach(function(b,j){b.classList.toggle("act",j===i)})}
 function pvOpen(k){var ar=lang==="ar",p=PR[k],a=ARN[k];document.getElementById("pvh").textContent=ar?a[0]:p[0];document.getElementById("pvs").textContent=ar?a[1]:p[1];var o=document.getElementById("pvo");o.dataset.p=k;o.textContent=ar?"اطلب هذه القطعة":"Order this piece";document.querySelector("#pv .eyebrow").textContent=ar?"حسب الطلب":"Made to order";
