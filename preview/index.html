@@ -21,7 +21,7 @@ section,header,footer,.strip{position:relative;z-index:2}
 .hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5vw;padding:130px 5vw 80px;overflow:hidden;background:radial-gradient(ellipse at 72% 45%,#241a0e 0,#050506 62%)}
 .hero:before{content:"PAVŌ";position:absolute;left:50%;top:50%;font:600 min(40vw,560px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(217,184,120,.13);transform:translate(-50%,calc(-50% + var(--py,0px)));pointer-events:none;white-space:nowrap}
 .hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(58px,8.4vw,132px);line-height:.95}
+.hero h1,.lead{text-shadow:0 4px 40px rgba(0,0,0,.7)}.hero h1{font-size:clamp(58px,8.4vw,132px);line-height:.95}
 .hero h1 span,.hero h1 em{display:inline-block;opacity:0;animation:rise 1.5s var(--e) .1s both}
 .hero h1 em{font-style:italic;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.5s var(--e) .45s both}
 @keyframes rise{from{opacity:0;transform:translateY(44px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
@@ -87,8 +87,33 @@ footer{padding:44px 5vw;border-top:1px solid var(--ln);text-align:center;font-si
 .rv{opacity:0;transform:translateY(46px);transition:opacity 1.2s var(--e),transform 1.2s var(--e)}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero,.feat{grid-template-columns:1fr}.feat{padding:0 14px 0 0;gap:50px;margin-bottom:100px}.feat.flip .tilt{order:0}.nav ul{display:none}.pill{grid-template-columns:1fr;gap:26px}.sec{padding:96px 6vw}.vwrap{aspect-ratio:4/5}.hero:before{font-size:52vw}.hero .tilt{width:min(78vw,calc(60vh*0.75))}.tilt:before{transform:translate(14px,14px)}}
 @media(prefers-reduced-motion:reduce){.strip div,.beam{animation:none}.rv{opacity:1;transform:none}.hero h1 span,.hero h1 em,.lead,.hero .btn{animation:none;opacity:1}}
+
+body{background:transparent}html{background:#050506}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero{background:radial-gradient(ellipse at 72% 45%,rgba(36,26,14,.55) 0,rgba(5,5,6,0) 65%)}
+.viewer{background:linear-gradient(rgba(10,9,7,.55),rgba(5,5,6,.55))}
+.quote{background:radial-gradient(ellipse at 50% 50%,rgba(32,23,9,.6),rgba(5,5,6,0) 70%)}
+.strip{background:rgba(9,8,10,.6);backdrop-filter:blur(6px)}
+.card{box-shadow:0 70px 110px -30px #000,0 30px 60px -20px #000,0 0 0 1px rgba(217,184,120,.55),0 0 0 12px rgba(5,5,6,.75),0 0 0 13px rgba(217,184,120,.26)}
+.price{align-items:center;border-top:1px solid var(--ln)}
+.item .pr{background:none;border:1px solid var(--gold);color:var(--gold2);padding:11px 20px;font:600 10px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:.3s;margin-top:4px}
+.item .pr:hover{background:var(--g);color:#1a1205}
+.item .meta .sub{margin-bottom:0}
+#md{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(3,3,4,.72);backdrop-filter:blur(14px)}
+#md.open{display:grid}
+.mbox{width:min(520px,92vw);position:relative;padding:44px 40px 38px;background:linear-gradient(165deg,#17120a,#0a0907);box-shadow:0 60px 140px #000,0 0 0 1px rgba(217,184,120,.5);animation:rise .7s var(--e) both}
+.mbox h3{font-size:46px}.mbox .sub{font:italic 400 20px/1.3 var(--serif);color:var(--gold2);margin:6px 0 24px}
+.mbox .x{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--mu);font-size:26px;cursor:pointer}
+.mprice{display:flex;align-items:baseline;gap:16px;border-block:1px solid var(--ln);padding:22px 0;margin:0 0 24px}
+.mprice strong{font:500 52px/1 var(--serif);background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mprice span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mu)}
+.steps{list-style:none;margin:0 0 28px;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:16px;padding:8px 0;color:var(--mu);font-size:14px}
+.steps li:before{content:counter(st);font:600 15px/1.5 var(--serif);color:var(--gold);width:22px}
+.mbox .btn{width:100%;text-align:center}.mbox .btn[disabled]{opacity:.55;cursor:default;transform:none}
+.mnote{font-size:12px;letter-spacing:.06em;color:var(--mu);text-align:center;margin:16px 0 0}
 </style></head>
-<body><div class="beam"></div><canvas id="dust"></canvas><div id="glow"></div>
+<body><div class="beam"></div><canvas id="bg3d"></canvas><canvas id="dust" style="display:none"></canvas><div id="glow"></div>
 <nav class="nav"><a class="mark" href="#top">pavō<small>ART COLLECTION</small></a><ul><li><a href="#collection">Collection</a></li><li><a href="#viewer">3D</a></li><li><a href="#craft">Craft</a></li><li><a href="#enquire">Enquire</a></li></ul></nav>
 <header class="hero" id="top">
 <div><p class="eyebrow">Sculpture &amp; Décor</p><h1><span>Art</span><br><span>lives</span> <em>here.</em></h1><p class="lead">3D-printed sculpture for spaces that deserve a statement. Designed and made to order in Egypt.</p><a class="btn" href="#collection">View the collection</a></div>
@@ -102,22 +127,22 @@ footer{padding:44px 5vw;border-top:1px solid var(--ln);text-align:center;font-si
 <div><p class="num">01</p><h3>ÉQUUS</h3><p class="sub">The Elevated Horse</p>
 <p>Inspired by the beauty and strength of the horse. A black resin sculpture raised on a tall metal stand. A simple, flowing form for homes, offices and entryways.</p>
 <dl><div><dt>Material</dt><dd>3D-printed resin</dd></div><div><dt>Finish</dt><dd>Black</dd></div><div><dt>Stand</dt><dd>Metal</dd></div><div><dt>Overall height</dt><dd>135 cm</dd></div></dl>
-<div class="price"><strong>EGP 6,000</strong><span>Made to order</span></div></div></div>
+<div class="price"><button class="btn ord" data-p="equus">Order this piece</button><span>Made to order</span></div></div></div>
 <div class="feat flip rv"><div class="tilt"><div class="card"><div class="ph r1"><img data-b="../etoile-1.txt" alt="Étoile, a blue dancer sculpture"></div><div class="shine"></div></div></div>
 <div><p class="num">02</p><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p>
 <p>Inspired by the art of ballet, Étoile captures a dancer in motion through a sculptural silhouette and flowing form. Its graceful posture brings sophistication and poetic charm to any interior.</p>
 <dl><div><dt>Material</dt><dd>3D-printed resin</dd></div><div><dt>Finish</dt><dd>Deep blue, glossy</dd></div></dl>
-<div class="price"><strong>EGP 2,000</strong><span>Made to order</span></div></div></div>
+<div class="price"><button class="btn ord" data-p="etoile">Order this piece</button><span>Made to order</span></div></div></div>
 
 <div class="head rv" style="margin-top:40px"><p class="eyebrow">Browse</p><h2>The full range</h2></div>
 <div class="tabs rv" id="tabs"><button class="act" data-f="all">All</button><button data-f="sculpture">Sculpture</button><button data-f="chess">Chess</button><button data-f="wall">Wall art</button></div>
 <div class="grid" id="grid">
-<a class="item rv" data-c="sculpture" href="#collection"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../horse.txt" alt="ÉQUUS"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉQUUS</h3><p class="sub">The Elevated Horse</p></div><span class="pr">EGP 6,000</span></div></a>
-<a class="item rv" data-c="sculpture" href="#collection"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-1.txt" alt="Étoile" style="object-fit:cover"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p></div><span class="pr">EGP 2,000</span></div></a>
-<a class="item soon rv" data-c="sculpture" href="#enquire"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-4.txt" alt="Étoile on marble"></div><span class="tag">Gallery</span><div class="shine"></div></div></div><div class="meta"><div><h3>Étoile, in situ</h3><p class="sub">On a marble surface</p></div></div></a>
-<a class="item soon rv" data-c="chess" href="#viewer"><div class="tilt"><div class="card"><div class="ph r34"><b>Gothic Chess</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Gothic Chess Set</h3><p class="sub">Any colour, any size</p></div></div></a>
-<a class="item soon rv" data-c="wall" href="#enquire"><div class="tilt"><div class="card"><div class="ph r34"><b>Paintings</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Wall pieces</h3><p class="sub">Painted panels</p></div></div></a>
-<a class="item soon rv" data-c="sculpture" href="#enquire"><div class="tilt"><div class="card"><div class="ph r34"><b>Medallions</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Medallions</h3><p class="sub">Wearable art</p></div></div></a>
+<div class="item rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../horse.txt" alt="ÉQUUS"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉQUUS</h3><p class="sub">The Elevated Horse</p></div><button class="pr ord" data-p="equus">Order</button></div></div>
+<div class="item rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-1.txt" alt="Étoile" style="object-fit:cover"></div><span class="tag">Made to order</span><div class="shine"></div></div></div><div class="meta"><div><h3>ÉTOILE</h3><p class="sub">The Dancing Star</p></div><button class="pr ord" data-p="etoile">Order</button></div></div>
+<div class="item soon rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><img data-b="../etoile-4.txt" alt="Étoile on marble"></div><span class="tag">Gallery</span><div class="shine"></div></div></div><div class="meta"><div><h3>Étoile, in situ</h3><p class="sub">On a marble surface</p></div></div></div>
+<div class="item soon rv" data-c="chess"><div class="tilt"><div class="card"><div class="ph r34"><b>Gothic Chess</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Gothic Chess Set</h3><p class="sub">Any colour, any size</p></div></div></div>
+<div class="item soon rv" data-c="wall"><div class="tilt"><div class="card"><div class="ph r34"><b>Paintings</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Wall pieces</h3><p class="sub">Painted panels</p></div></div></div>
+<div class="item soon rv" data-c="sculpture"><div class="tilt"><div class="card"><div class="ph r34"><b>Medallions</b></div><span class="tag">Coming soon</span><div class="shine"></div></div></div><div class="meta"><div><h3>Medallions</h3><p class="sub">Wearable art</p></div></div></div>
 </div>
 </section>
 
@@ -129,9 +154,16 @@ footer{padding:44px 5vw;border-top:1px solid var(--ln);text-align:center;font-si
 
 <section class="sec craft" id="craft"><div class="head rv"><p class="eyebrow">The Craft</p><h2>Made for you, one at a time.</h2></div>
 <div class="pill rv"><div><h4>Made to order</h4><p>Every piece is produced when you choose it, never pulled from a shelf.</p></div><div><h4>3D-printed resin</h4><p>Modern fabrication gives each form its precise, fluid lines.</p></div><div><h4>Made in Egypt</h4><p>Designed and produced in Egypt, available to customers in Egypt.</p></div></div></section>
-<section class="quote" id="enquire"><p class="eyebrow">Enquire</p><h2>Art lives <span>here.</span></h2><p>Online ordering is opening soon. Delivery and production details will be shared here once confirmed.</p></section>
+<section class="quote" id="enquire"><p class="eyebrow">Enquire</p><h2>Art lives <span>here.</span></h2><p>Every piece is made to order in Egypt. Press Order on any piece to begin.</p></section>
 <footer><span>PAVŌ · Art Collection</span><span>© PAVŌ. Made to order in Egypt.</span></footer>
+<div id="md" role="dialog" aria-modal="true"><div class="mbox"><button class="x" id="mx" aria-label="Close">&times;</button><p class="eyebrow">Order</p><h3 id="mt"></h3><p class="sub" id="ms"></p>
+<div class="mprice"><strong id="mp"></strong><span>Made to order</span></div>
+<ol class="steps"><li>Choose your piece and confirm the price.</li><li>Share your delivery details in Egypt.</li><li>We produce your piece to order.</li><li>It is delivered to your door.</li></ol>
+<a class="btn" id="mw" href="https://wa.me/201015818129" target="_blank" rel="noopener">Order on WhatsApp</a><p class="mnote">You will be taken to WhatsApp with your order message ready.</p></div></div>
 <script>
+var PR={equus:["ÉQUUS","The Elevated Horse","EGP 6,000"],etoile:["ÉTOILE","The Dancing Star","EGP 2,000"]};
+document.addEventListener("click",function(e){var b=e.target.closest(".ord");if(b){var p=PR[b.dataset.p];document.getElementById("mt").textContent=p[0];document.getElementById("ms").textContent=p[1];document.getElementById("mp").textContent=p[2];document.getElementById("mw").href="https://wa.me/201015818129?text="+encodeURIComponent("Hello PAVŌ, I would like to order "+p[0]+" ("+p[2]+").");document.getElementById("md").classList.add("open")}else if(e.target.id==="md"||e.target.id==="mx"){document.getElementById("md").classList.remove("open")}});
+addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("md").classList.remove("open")});
 document.querySelectorAll("img[data-b]").forEach(function(i){fetch(i.dataset.b).then(function(r){return r.text()}).then(function(t){i.src="data:image/jpeg;base64,"+t.trim()})});
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});
 var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -151,5 +183,46 @@ t.style.setProperty("--fx",(x*-22)+"px");t.style.setProperty("--fy",(y*-22)+"px"
 t.addEventListener("mouseleave",function(){c.classList.remove("on");t.classList.remove("on");c.style.transform="";t.style.setProperty("--fx","0px");t.style.setProperty("--fy","0px")})})}
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("act",x===b)});var f=b.dataset.f;document.querySelectorAll("#grid .item").forEach(function(i){i.classList.toggle("hide",f!=="all"&&i.dataset.c!==f)})});
 document.getElementById("vgo").addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://michaelreda015-cloud.github.io/sop-writing/pavo/viewer-preview/";f.title="3D viewer";f.allow="fullscreen";document.getElementById("vw").innerHTML="";document.getElementById("vw").appendChild(f)});
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+try{
+var cv=document.getElementById("bg3d");var mob=innerWidth<860;
+var R=new THREE.WebGLRenderer({canvas:cv,antialias:!mob,alpha:true,powerPreference:"high-performance"});
+R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:2));R.setSize(innerWidth,innerHeight,false);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+var sc=new THREE.Scene();sc.fog=new THREE.Fog(0x050506,14,38);
+var pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+var cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,80);cam.position.set(0,0,14);
+var key=new THREE.DirectionalLight(0xffe2ad,2.2);key.position.set(-6,9,8);key.castShadow=true;key.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);key.shadow.radius=9;key.shadow.bias=-.0004;
+var sh=key.shadow.camera;sh.left=-16;sh.right=16;sh.top=16;sh.bottom=-16;sh.near=1;sh.far=40;sc.add(key);
+sc.add(new THREE.AmbientLight(0x2a2418,.6));
+var rim=new THREE.PointLight(0x5b6cff,18,30);rim.position.set(9,-4,5);sc.add(rim);
+var wall=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.ShadowMaterial({opacity:.5}));wall.position.z=-7;wall.receiveShadow=true;sc.add(wall);
+var gold=new THREE.MeshStandardMaterial({color:0xd9b878,metalness:1,roughness:.22,envMapIntensity:1.25});
+var black=new THREE.MeshStandardMaterial({color:0x0b0b0d,metalness:.55,roughness:.16,envMapIntensity:1.1});
+var blue=new THREE.MeshStandardMaterial({color:0x1530b8,metalness:.25,roughness:.12,envMapIntensity:1.2});
+var geos=[new THREE.TorusKnotGeometry(.9,.28,200,24),new THREE.IcosahedronGeometry(1.1,1),new THREE.TorusGeometry(1,.26,24,64),new THREE.OctahedronGeometry(1.1),new THREE.SphereGeometry(.9,48,32),new THREE.ConeGeometry(.7,2,6),new THREE.DodecahedronGeometry(1)];
+var mats=[gold,gold,black,gold,blue,gold,black,gold,blue,gold,black,gold];
+var spec=[[-9.6,4.4,-1,0,1.0],[9.4,3.4,-3,1,1.2],[-10.2,-4.2,-2,2,1.1],[9.6,-4.6,0,3,.9],[-11.5,0.2,-6,4,1.5],[12,-.6,-7,5,1.3],[-4.4,6.4,-9,6,1.1],[4.6,-7,-7,0,.9],[-14,-1.5,-10,1,1.6],[14.5,1.2,-10,2,1.7],[0,7.4,-12,3,1.2],[-6.5,-7,-5,4,.8]];
+var objs=[];if(mob)spec.length=7;
+spec.forEach(function(s,i){var m=new THREE.Mesh(geos[s[3]],mats[i%mats.length]);m.position.set(s[0]*(mob?.5:1),s[1],s[2]);m.scale.setScalar(s[4]*(mob?.75:1));m.castShadow=true;m.userData={x:m.position.x,y:m.position.y,z:m.position.z,ph:Math.random()*6.28,sp:.15+Math.random()*.35,d:(-s[2])/12};sc.add(m);objs.push(m)});
+var N=mob?120:320,pg=new THREE.BufferGeometry(),pa=new Float32Array(N*3);for(var i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*36;pa[i*3+1]=(Math.random()-.5)*24;pa[i*3+2]=-12+Math.random()*20}
+pg.setAttribute("position",new THREE.BufferAttribute(pa,3));var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf3d796,size:.07,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);
+var mx=0,my=0,smx=0,smy=0,sy=0,ssy=0;addEventListener("mousemove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener("deviceorientation",function(e){if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}});
+addEventListener("scroll",function(){sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)},{passive:true});
+addEventListener("resize",function(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,clk=new THREE.Clock();
+function tick(){var t=clk.getElapsedTime();smx+=(mx-smx)*.05;smy+=(my-smy)*.05;ssy+=(sy-ssy)*.06;
+cam.position.x=smx*3.2;cam.position.y=-smy*2.2-ssy*10;cam.position.z=14-ssy*3;cam.lookAt(smx*.6,-ssy*10,0);
+key.position.x=-6+smx*6;
+objs.forEach(function(m,i){var u=m.userData;m.position.y=u.y+Math.sin(t*u.sp*2+u.ph)*.6-ssy*u.d*5;m.position.x=u.x+Math.cos(t*u.sp+u.ph)*.35;m.rotation.x=t*u.sp*.9+u.ph;m.rotation.y=t*u.sp*1.2});
+pts.rotation.y=t*.01;pts.position.y=-ssy*4;
+wall.position.y=cam.position.y*.0;R.render(sc,cam);if(!reduce)requestAnimationFrame(tick)}
+tick();if(reduce)setTimeout(tick,50);
+}catch(e){console.warn("3D background unavailable",e)}
 </script>
 </body></html>
